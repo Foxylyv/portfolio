@@ -128,7 +128,9 @@ footer{text-align:center;color:var(--ink2);padding:40px 24px 60px;font-size:.85r
 @media(max-width:860px){.fim-portal{grid-template-columns:1fr;padding-right:0}
   .portal{margin:170px auto 40px;width:240px}
   .portal-nota{right:50%;width:320px;margin-right:-160px}.portal-txt{text-align:center;font-size:1.4rem}
-  .portal-nota svg{width:80px;margin:10px auto 0}}
+  .portal-nota svg{width:70px;margin:8px auto 0;transform:rotate(28deg)}
+  /* no celular o recado e a seta já ficam desenhados (sem depender de rolar até 60% do portal) */
+  .portal-nota{opacity:1;transform:rotate(-4deg)}.portal-seta{stroke-dashoffset:0}.portal-ponta{opacity:1}}
 @media(prefers-reduced-motion:reduce){.portal *{animation:none!important;transition:none!important}.portal-nota{opacity:1}.portal-seta{stroke-dashoffset:0}.portal-ponta{opacity:1}}
 </style>
 <style>
