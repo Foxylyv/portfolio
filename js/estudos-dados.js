@@ -46,7 +46,7 @@ const ESTUDOS = [
     tags: ["LLM", "agentes", "multiagentes", "MCP", "produção"],
   },
   {
-    id: "ninguem", sugestao: true, tipo: "Estudo de caso", eixo: "ia", criado: "2026-12-03", paginas: 22,
+    id: "ninguem", tipo: "Estudo de caso", eixo: "ia", criado: "2026-12-03", paginas: 22,
     titulo: "Ninguém programa sozinho", curto: "Ninguém programa sozinho",
     linha: "Os fundamentos, os padrões e a conversa que vêm antes da IA.",
     resumo: "Uma desenvolvedora recém-chegada à equipe da mesma livraria faz uma mudança pequena, e as reservas de sábado quebram. O estudo não procura culpados: mostra o que a máquina faz de verdade, por que nomes importam, o padrão da equipe, a comunicação e como a IA entra numa equipe sem atrapalhar.",
@@ -151,11 +151,29 @@ const ESTUDOS = [
     ],
     tags: ["Unity", "Unreal", "Godot", "MCP", "agentes"],
   },
+  {
+    id: "gestao", sugestao: true, tipo: "Guia prático", eixo: "ia", criado: "2026-12-06", paginas: 21,
+    titulo: "Gestão do seu negócio com IA", curto: "Gestão do seu negócio com IA",
+    linha: "Fundamentos, prompts, exemplos, organização e versionamento, para quem está começando.",
+    resumo: "Um guia passo a passo para quem nunca usou inteligência artificial no trabalho. Começa por um quadro de fundamentos para imprimir, ensina a escrever um bom prompt com exemplos de antes e depois, traz oito modelos prontos para a gestão do dia a dia e mostra como organizar e versionar o que funciona, além dos erros que a ferramenta e quem usa podem cometer.",
+    capitulos: [
+      ["00", "Quadro de fundamentos"],
+      ["01", "Por que vale a pena (e onde as empresas erram)"],
+      ["02", "Primeiros passos"],
+      ["03", "Como criar um bom prompt"],
+      ["04", "Exemplos para a gestão do dia a dia"],
+      ["05", "Organização"],
+      ["06", "Versionamento"],
+      ["07", "Erros comuns e como evitar"],
+      ["08", "O que aprendemos e resumo"],
+    ],
+    tags: ["gestão", "prompts", "organização", "versionamento", "pequenos negócios"],
+  },
 ];
 
 /* Ordem sugerida de leitura: entender a IA → usar bem → fazer jogos → construir mundos. */
 const TRILHA = [
-  { parte: "Entender e usar a IA", ids: ["ia", "arquitas", "engines", "ninguem"] },
+  { parte: "Entender e usar a IA", ids: ["ia", "arquitas", "engines", "ninguem", "gestao"] },
   { parte: "Fazer jogos",          ids: ["level", "wyatt"] },
   { parte: "Construir mundos",     ids: ["geometria", "cenarios"] },
 ];
@@ -163,6 +181,7 @@ const TRILHA = [
 /* Ligações de conteúdo entre estudos (de → para, e o porquê). */
 const CONEXOES = [
   ["ia", "ninguem", "a mesma livraria fictícia"],
+  ["ninguem", "gestao", "organização e padrões antes da ferramenta"],
   ["ia", "arquitas", "como a máquina calcula"],
   ["arquitas", "engines", "continuação direta"],
   ["level", "wyatt", "game design na prática"],

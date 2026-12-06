@@ -147,6 +147,24 @@ const ESTUDOS_EN = {
     ],
     tags: ["Unity", "Unreal", "Godot", "MCP", "agents"],
   },
+  gestao: {
+    tipo: "Practical guide",
+    titulo: "Running your business with AI", curto: "Running your business with AI",
+    linha: "Fundamentals, prompts, examples, organisation and versioning, for beginners.",
+    resumo: "A step-by-step guide for people who have never used artificial intelligence at work. It opens with a one-page sheet of fundamentals to print, teaches how to write a good prompt with before-and-after examples, offers eight ready-made templates for day-to-day management, and shows how to organise and version what works, plus the mistakes the tool and its users can make.",
+    capitulos: [
+      ["00", "Fundamentals at a glance"],
+      ["01", "Why it's worth it (and where businesses go wrong)"],
+      ["02", "First steps"],
+      ["03", "How to write a good prompt"],
+      ["04", "Examples for day-to-day management"],
+      ["05", "Organisation"],
+      ["06", "Versioning"],
+      ["07", "Common mistakes and how to avoid them"],
+      ["08", "What we learned, and a summary"],
+    ],
+    tags: ["management", "prompts", "organisation", "versioning", "small business"],
+  },
 };
 
 const EIXOS_EN = { ia: "Understanding and using AI", design: "Making games", mundos: "Building worlds" };
@@ -163,6 +181,7 @@ const CONEXOES_EN = {
   "level>engines": "AI in a game maker's workflow",
   "wyatt>engines": "AI, career and craft",
   "geometria>engines": "from Blender to the engine",
+  "ninguem>gestao": "organisation and conventions before the tool",
 };
 
 // textos fixos do estudos.html (data-tr)
