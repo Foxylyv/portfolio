@@ -35,6 +35,8 @@ Idioma.textos({
   'aurora-l': '<a href="https://foxylyv.github.io/sistema-estoque-encomendas/" target="_blank" rel="noopener">Open the demo ↗</a><a href="https://github.com/Foxylyv/sistema-estoque-encomendas" target="_blank" rel="noopener">See the code ↗</a>',
 
 
+  certificados2: 'Certificates',
+  verCertificados: 'View certificates →',
   habilidades: 'Skills',
   conversar: 'Let\'s talk?',
   conversar2: 'If you liked my work or have an opportunity, I\'d love to chat!',
@@ -46,4 +48,5 @@ Idioma.atributos({
   'Xadrez da Ilha — tela de jogo': 'Island Chess — game screen',
   'Landing page da Elaine': 'Elaine’s landing page',
   'Sistema de estoque Café Aurora': 'Café Aurora inventory system',
+  'Certificados': 'Certificates',
 });

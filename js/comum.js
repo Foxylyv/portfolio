@@ -59,7 +59,7 @@ const Idioma = (() => {
 const MENU = [
   // [id da seção, português, inglês]
   { pagina: 'portfolio', arquivo: 'index.html', nome: ['Portfólio', 'Portfolio'], secoes: [
-    ['sobre', 'Sobre', 'About'], ['projetos', 'Projetos', 'Projects'],
+    ['certificados', 'Certificados', 'Certificates'], ['sobre', 'Sobre', 'About'], ['projetos', 'Projetos', 'Projects'],
     ['habilidades', 'Habilidades', 'Skills'], ['contato', 'Contato', 'Contact'] ] },
   { pagina: 'criativo', arquivo: 'criativo.html', nome: ['Criativo', 'Creative'], secoes: [
     ['mundos', 'Mundos', 'Worlds'], ['galeria', 'Galeria', 'Gallery'], ['sobre', 'Sobre', 'About'], ['contato', 'Contato', 'Contact'] ] },
@@ -196,31 +196,69 @@ const CONTATO = { whatsapp: '5522997556130' };
 
 /* ===== Zoom de imagem (qualquer página) =====
    Toda <img data-zoom> abre em tela cheia ao clicar (serve também para imagens criadas depois, como as
-   capas dos estudos). Fecha com clique, Esc ou no ×. Para usar outra imagem maior: data-zoom="caminho". */
+   capas dos estudos). Fecha com clique fora, Esc ou no ×. Para usar outra imagem maior: data-zoom="caminho".
+   Opcionais na <img>:
+   - data-zoom-grupo="nome": setas ‹ › (e ← → no teclado) passam pelas outras imagens do mesmo grupo, na ordem da página
+     (cópias só visuais, dentro de [aria-hidden="true"], não contam);
+   - data-zoom-moldura: a imagem grande aparece no porta-retrato de madeira (.moldura de comum.css).
+   Um botão com data-zoom-abrir="nome" abre o grupo pela primeira imagem (ex.: "Ver certificados"). */
 (() => {
-  let tela = null, voltar = null;
+  let tela = null, voltar = null, grupo = [], atual = 0;
+  const membros = nome => [...document.querySelectorAll('img[data-zoom-grupo]')]
+    .filter(i => i.dataset.zoomGrupo === nome && !i.closest('[aria-hidden="true"]'));
+  function mostrar(img) {
+    const grande = tela.querySelector('.zoom-img');
+    grande.src = img.dataset.zoom || img.currentSrc || img.src; grande.alt = img.alt;
+    tela.querySelector('.zoom-quadro').classList.toggle('moldura', img.hasAttribute('data-zoom-moldura'));
+    tela.querySelector('.zoom-passe').classList.toggle('passe', img.hasAttribute('data-zoom-moldura'));
+    const legenda = tela.querySelector('.zoom-legenda');
+    legenda.textContent = grupo.length > 1 ? `${atual + 1} / ${grupo.length} · ${img.alt}` : '';
+  }
+  function passar(d) {
+    if (grupo.length < 2) return;
+    atual = (atual + d + grupo.length) % grupo.length;
+    mostrar(grupo[atual]);
+  }
   function abrir(img) {
     voltar = document.activeElement;
+    grupo = img.dataset.zoomGrupo ? membros(img.dataset.zoomGrupo) : [];
+    // clicou numa cópia visual: vale o original com a mesma imagem
+    atual = Math.max(0, grupo.findIndex(i => i === img || i.getAttribute('src') === img.getAttribute('src')));
     tela = document.createElement('div');
     tela.className = 'zoom-tela'; tela.setAttribute('role', 'dialog'); tela.setAttribute('aria-modal', 'true');
-    tela.innerHTML = `<img alt=""><button class="zoom-fechar" type="button" aria-label="${Idioma.t('Fechar', 'Close')}">×</button>`;
-    const grande = tela.querySelector('img');
-    grande.src = img.dataset.zoom || img.currentSrc || img.src; grande.alt = img.alt;
-    tela.addEventListener('click', fechar);
+    const setas = grupo.length > 1
+      ? `<button class="zoom-seta anterior" type="button" data-passo="-1" aria-label="${Idioma.t('Anterior', 'Previous')}">‹</button>
+         <button class="zoom-seta proxima" type="button" data-passo="1" aria-label="${Idioma.t('Próxima', 'Next')}">›</button>` : '';
+    tela.innerHTML = `<figure class="zoom-figura"><div class="zoom-quadro"><div class="zoom-passe"><img class="zoom-img" alt=""></div></div>
+      <figcaption class="zoom-legenda"></figcaption></figure>${setas}
+      <button class="zoom-fechar" type="button" aria-label="${Idioma.t('Fechar', 'Close')}">×</button>`;
+    tela.addEventListener('click', e => {
+      const seta = e.target.closest('.zoom-seta');
+      if (seta) passar(+seta.dataset.passo);
+      else if (!e.target.closest('.zoom-quadro') || grupo.length < 2) fechar();
+    });
     document.body.append(tela); document.body.classList.add('zoom-aberto');
+    mostrar(grupo[atual] || img);
     tela.querySelector('.zoom-fechar').focus();
   }
   function fechar() {
     if (!tela) return;
-    tela.remove(); tela = null; document.body.classList.remove('zoom-aberto');
+    tela.remove(); tela = null; grupo = []; document.body.classList.remove('zoom-aberto');
     voltar && voltar.focus && voltar.focus();
   }
   document.addEventListener('click', e => {
-    const img = e.target.closest('img[data-zoom]');
-    if (img && !tela) { e.preventDefault(); abrir(img); }
+    if (tela) return;
+    const botao = e.target.closest('[data-zoom-abrir]');
+    const img = botao ? membros(botao.dataset.zoomAbrir)[0] : e.target.closest('img[data-zoom]');
+    if (img) { e.preventDefault(); abrir(img); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') fechar();
+    if (tela) {
+      if (e.key === 'Escape') fechar();
+      else if (e.key === 'ArrowLeft') passar(-1);
+      else if (e.key === 'ArrowRight') passar(1);
+      return;
+    }
     const img = e.target.querySelector && e.target.matches('[data-zoom-alvo]') && e.target.querySelector('img[data-zoom]');
     if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrir(img); }
   });

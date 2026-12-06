@@ -210,15 +210,70 @@ h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.02em; line-height:
 .zap-menu a:hover { background: var(--sup-3); }
 @media (max-width: 600px) { .zap { right: 12px; bottom: 12px; } .zap-botao span { display: none; } .zap-botao { padding: 12px; } }
 
-/* ===== zoom de imagem (js/comum.js: <img data-zoom>) ===== */
+/* ===== porta-retrato de madeira: <div class="moldura"><div class="passe"><img></div></div> =====
+   Usado nos certificados do Portfólio e no zoom (data-zoom-moldura). 4 réguas com corte de 45° nos cantos, como um
+   quadro de verdade: em cima e embaixo o veio corre na horizontal (fundo da .moldura); nas laterais, na vertical
+   (::before e ::after, recortados em trapézio). --m = largura da régua. */
+.moldura {
+  --m: 18px;                                   /* largura da régua de madeira */
+  /* veio: riscos finos em dois ritmos que não se repetem juntos (5 e 13 px), mais as manchas largas da tábua */
+  --veio-a: rgba(28, 12, 3, .38) 0 1px, transparent 1px 5px;
+  --veio-b: rgba(255, 210, 160, .10) 0 2px, transparent 2px 6px, rgba(28, 12, 3, .22) 6px 7px, transparent 7px 13px;
+  /* relevo da régua (meia-cana): borda de fora na luz, de dentro na sombra */
+  --relevo: rgba(255, 232, 200, .28) 0, rgba(255, 232, 200, 0) calc(var(--m) * .4), rgba(0, 0, 0, .32) calc(var(--m) - 1px), rgba(0, 0, 0, .55) var(--m), transparent var(--m);
+  position: relative; padding: var(--m);
+  background:
+    linear-gradient(180deg, var(--relevo)),                        /* régua de cima */
+    linear-gradient(0deg, var(--relevo)),                          /* régua de baixo */
+    linear-gradient(180deg, transparent calc(100% - var(--m)), rgba(0, 0, 0, .22) 0),   /* embaixo, na sombra */
+    repeating-linear-gradient(0deg, var(--veio-a)),
+    repeating-linear-gradient(0deg, var(--veio-b)),
+    linear-gradient(90deg, #6a4227, #8b5a33 14%, #5f3b21 31%, #86552f 52%, #5b381f 70%, #7c4e2c 86%, #63401f);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .55), 0 3px 6px rgba(0, 0, 0, .4), 0 0 0 1px #24160b;
+  border-radius: 2px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.moldura::before, .moldura::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--m); }
+/* laterais: veio na vertical, recortadas em trapézio para o corte de 45° nos cantos */
+.moldura::before { left: 0; clip-path: polygon(0 0, 100% var(--m), 100% calc(100% - var(--m)), 0 100%);
+  background: linear-gradient(90deg, var(--relevo)), linear-gradient(rgba(255, 228, 196, .06), rgba(255, 228, 196, .06)),
+    repeating-linear-gradient(90deg, var(--veio-a)), repeating-linear-gradient(90deg, var(--veio-b)),
+    linear-gradient(180deg, #74492a, #8b5a33 18%, #5f3b21 40%, #84542f 63%, #5b381f 84%, #6e4526); }
+.moldura::after { right: 0; clip-path: polygon(0 var(--m), 100% 0, 100% 100%, 0 calc(100% - var(--m)));
+  background: linear-gradient(270deg, var(--relevo)), linear-gradient(rgba(0, 0, 0, .18), rgba(0, 0, 0, .18)),
+    repeating-linear-gradient(90deg, var(--veio-a)), repeating-linear-gradient(90deg, var(--veio-b)),
+    linear-gradient(180deg, #6b4427, #84552f 22%, #5c3920 47%, #7d4f2d 69%, #5a371e); }
+/* filete dourado + passe-partout creme, com a sombra da madeira caindo para dentro */
+.passe { position: relative; z-index: 1; padding: 14px; background: #f3eee3;
+  box-shadow: 0 0 0 2px #b8924f, 0 0 0 3px #3a2414, inset 0 3px 7px rgba(0, 0, 0, .35), inset 0 -1px 2px rgba(0, 0, 0, .12); }
+
+/* ===== zoom de imagem (js/comum.js: <img data-zoom>, opcional data-zoom-grupo / data-zoom-moldura) ===== */
 img[data-zoom] { cursor: zoom-in; }
 body.zoom-aberto { overflow: hidden; }
-.zoom-tela { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px;
+.zoom-tela { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px 84px;
   background: rgba(8, 9, 12, .94); cursor: zoom-out; animation: zoom-entra .2s ease-out; }
-.zoom-tela img { max-width: 100%; max-height: calc(100vh - 48px); width: auto; height: auto; object-fit: contain;
+.zoom-figura { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; cursor: default; }
+.zoom-img { display: block; max-width: 100%; max-height: calc(100vh - 100px); width: auto; height: auto; object-fit: contain;
   border-radius: var(--raio-p); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
-.zoom-fechar { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: var(--raio-p);
-  background: var(--sup-2); border: 1px solid var(--linha-forte); color: var(--texto); font-size: 22px; cursor: pointer; }
-.zoom-fechar:hover { background: var(--sup-3); }
+.zoom-legenda { color: var(--texto-2); font-size: .88rem; text-align: center; max-width: 70ch; }
+.zoom-legenda:empty { display: none; }
+/* emoldurada: régua mais larga; a imagem desconta régua + passe-partout para caber na tela */
+.zoom-quadro.moldura { --m: 26px; }
+.zoom-passe.passe { padding: 20px; }
+.zoom-quadro.moldura .zoom-img { max-height: calc(100vh - 100px - 2 * 26px - 2 * 20px); max-width: calc(100vw - 168px - 2 * 26px - 2 * 20px);
+  border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.zoom-fechar, .zoom-seta { position: absolute; border-radius: var(--raio-p); background: var(--sup-2); border: 1px solid var(--linha-forte);
+  color: var(--texto); cursor: pointer; transition: background .15s, border-color .15s; }
+.zoom-fechar { top: 16px; right: 20px; width: 40px; height: 40px; font-size: 22px; }
+.zoom-seta { top: 50%; transform: translateY(-50%); width: 48px; height: 64px; font-size: 32px; line-height: 1; }
+.zoom-seta.anterior { left: 20px; } .zoom-seta.proxima { right: 20px; }
+.zoom-fechar:hover, .zoom-seta:hover { background: var(--sup-3); border-color: var(--acento); }
+@media (max-width: 640px) {
+  .zoom-tela { padding: 16px 12px 84px; }
+  .zoom-quadro.moldura { --m: 14px; } .zoom-passe.passe { padding: 10px; }
+  .zoom-quadro.moldura .zoom-img { max-width: calc(100vw - 24px - 2 * 14px - 2 * 10px); max-height: calc(100vh - 160px); }
+  .zoom-seta { top: auto; bottom: 16px; transform: none; width: 56px; height: 48px; }
+  .zoom-seta.anterior { left: calc(50% - 64px); } .zoom-seta.proxima { right: calc(50% - 64px); }
+}
 @keyframes zoom-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .zoom-tela { animation: none; } }

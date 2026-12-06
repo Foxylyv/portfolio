@@ -2,7 +2,7 @@
 section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
 
 /* topo: a apresentação (foto + "Oi, eu sou a Lívia") vem de comum.css */
-.hero { min-height: 86vh; display: grid; align-content: center; padding-top: calc(var(--barra-alt) + 32px); padding-bottom: 48px; }
+.hero { display: grid; align-content: center; padding-top: calc(var(--barra-alt) + 56px); padding-bottom: 24px; }
 /* o Portfólio é a vitrine: título maior que o dos Estudos */
 .hero .heroi { padding: 0; border: 0; }
 /* foto retangular à direita, como nos Estudos, mas menor */
@@ -52,4 +52,43 @@ section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
 
 @media (max-width: 760px) {
   .two { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ===== certificados: logo abaixo dos botões do topo; faixa que rola sozinha (js/portfolio.js),
+   cada um no porta-retrato de madeira (.moldura, comum.css). A faixa vai de ponta a ponta da tela. ===== */
+.cert-bloco { margin: 56px calc(50% - 50vw) 0; min-width: 0; }   /* min-width: a faixa (enorme) não estica a grade do topo */
+.cert-topo { max-width: var(--larg); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cert-topo .rotulo { margin: 0; }
+.cert-faixa { overflow: hidden; padding: 24px 0 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.cert-trilho { display: flex; width: max-content;   /* espaço como margem de cada quadro: as 2 cópias ficam iguais e -50% fecha a volta */
+  animation: cert-anda var(--duracao, 90s) linear infinite; }
+/* não para com o mouse (pedido dela: para ler, o botão "Ver certificados" abre o zoom com setas);
+   só para com foco de TECLADO (Tab), senão o quadro focado foge da tela */
+.cert-faixa:has(:focus-visible) .cert-trilho { animation-play-state: paused; }
+@keyframes cert-anda { to { transform: translateX(-50%); } }
+
+.cert { margin: 0 40px 0 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; outline: none; cursor: zoom-in; }
+.cert figcaption { max-width: 300px; text-align: center; line-height: 1.35; }
+.cert figcaption b { display: block; font-weight: 600; font-size: .9rem; color: var(--texto); }
+.cert figcaption span { font: 500 .72rem var(--f-mono); color: var(--texto-3); letter-spacing: .04em; }
+
+.cert .passe img { display: block; height: 190px; width: auto; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.cert:hover .moldura, .cert:focus-visible .moldura { transform: translateY(-6px) rotate(-.6deg);
+  box-shadow: 0 22px 36px rgba(0, 0, 0, .6), 0 4px 8px rgba(0, 0, 0, .4), 0 0 0 1px #24160b; }
+.cert:focus-visible figcaption b { color: var(--acento); }
+
+@media (max-width: 640px) {
+  .cert .moldura { --m: 13px; }
+  .cert .passe { padding: 10px; }
+  .cert .passe img { height: 140px; }
+  .cert { margin-right: 28px; }
+}
+/* quem pede menos movimento: sem rolar sozinha; arrasta para o lado, sem a cópia repetida */
+@media (prefers-reduced-motion: reduce) {
+  .cert-faixa { overflow-x: auto; }
+  .cert-trilho { animation: none; padding-left: 24px; }
+  .cert[aria-hidden="true"] { display: none; }
+  .cert .moldura { transition: none; }
 }
