@@ -48,6 +48,8 @@ const OBRAS_EN = {
   hidralisca: ['Hydralisk', 'StarCraft fan art, with volume made from a single color.'],
   logo_gr: ['Cats & Mice logo', 'The game logo, with cat ears and a piece of cheese.'],
   loading_gr: ['Loading screen', 'Cat and mouse staring each other down on the Cats & Mice loading screen.'],
+  ui_carregando: ['Green loading screen', 'Loading screen with clouds and bushes drawn in Krita, a progress bar and a gameplay tip.'],
+  ui_menu_casas: ['House selection menu', 'A hand-drawn green panel, with little houses to pick a save slot and the menu buttons.'],
   sala_jogo: ['Grandma\'s living room', 'The main scene of Cats & Mice: sofa, rug, bookshelf and grandma in the middle.'],
   sala_estante: ['Bookshelf', 'Close-up of the bookshelf in warm afternoon light.'],
   sala_rato: ['The mouse hole', 'The mouse\'s point of view: the side table looks like a building.'],

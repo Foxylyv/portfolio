@@ -18,7 +18,7 @@ const OBRAS = [
     tags: ['Krita', 'autorretrato', 'personagem'] },
 
   // ---------- desenhos ----------
-  { id: 'osgatos', data: '2026-03', img: 'osgatos.jpg', tit: 'Os gatos', cat: ['desenhos'],
+  { id: 'osgatos', data: '2026-03', img: 'osgatos_luz.jpg', tit: 'Os gatos', cat: ['desenhos'],
     txt: 'Dois gatos e um banquete roubado. Foi daqui que nasceu a ideia do Gatos & Ratos.', tags: ['Krita', 'ilustração'] },
   { id: 'damon', data: '2026-03', img: 'damon.jpg', tit: 'Damon Cat', cat: ['desenhos'],
     txt: 'Um gato bruxo num tapete vermelho, com muita textura de pincel.', tags: ['Krita', 'personagem'] },
@@ -36,6 +36,10 @@ const OBRAS = [
     txt: 'Logo do jogo, com orelhinhas de gato e um queijo.', tags: ['Krita', 'logo'] },
   { id: 'loading_gr', data: '2026-11', img: 'loading_gr.jpg', tit: 'Tela de carregamento', cat: ['desenhos', 'jogos'],
     txt: 'Gato e rato se encarando na tela de loading do Gatos & Ratos.', tags: ['Krita', 'UI'] },
+  { id: 'ui_carregando', data: '2026-10', img: 'ui_carregando.jpg', tit: 'Tela de carregamento verde', cat: ['desenhos', 'jogos'],
+    txt: 'Tela de loading com nuvens e moitas desenhadas no Krita, barra de progresso e dica de jogo.', tags: ['Krita', 'UI'] },
+  { id: 'ui_menu_casas', data: '2026-10', img: 'ui_menu_casas.jpg', tit: 'Menu de escolher casa', cat: ['desenhos', 'jogos'],
+    txt: 'Painel verde desenhado à mão, com as casinhas pra escolher o save e os botões do menu.', tags: ['Krita', 'UI'] },
 
   // ---------- 3D: casas ----------
 
