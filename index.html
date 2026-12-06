@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/comum.css?v=202612061412">
-<link rel="stylesheet" href="css/portfolio.css?v=202612061412">
+<link rel="stylesheet" href="css/comum.css?v=202612061630">
+<link rel="stylesheet" href="css/portfolio.css?v=202612061630">
 </head>
 <body data-pagina="portfolio">
 <header class="barra">
@@ -56,7 +56,10 @@
 </div>
 <div id="certificados" class="cert-bloco">
 <div class="cert-topo"><p data-tr="certificados2" class="rotulo">Certificados</p>
-<button type="button" class="botao cert-botao" data-zoom-abrir="certificados" data-tr="verCertificados">Ver certificados →</button></div>
+<div class="cert-menu-caixa">
+<button type="button" class="botao cert-botao" aria-expanded="false" aria-controls="cert-menu" data-tr="verCertificados">Ver certificados ▾</button>
+<div class="cert-menu" id="cert-menu" hidden></div>
+</div></div>
 <div class="cert-faixa" aria-label="Certificados"><div class="cert-trilho"></div></div>
 </div>
 </section>
@@ -114,9 +117,9 @@
   <p>© 2026 Lívia Souza</p>
 </footer>
 
-<script src="js/comum.js?v=202612061412"></script>
-<script src="js/portfolio-ingles.js?v=202612061412"></script>
-<script src="js/portfolio-certificados.js?v=202612061412"></script>
-<script src="js/portfolio.js?v=202612061412"></script>
+<script src="js/comum.js?v=202612061630"></script>
+<script src="js/portfolio-ingles.js?v=202612061630"></script>
+<script src="js/portfolio-certificados.js?v=202612061630"></script>
+<script src="js/portfolio.js?v=202612061630"></script>
 </body>
 </html>

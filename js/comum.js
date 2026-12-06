@@ -202,7 +202,8 @@ const CONTATO = { whatsapp: '5522997556130' };
    - data-zoom-grupo="nome": setas ‹ › (e ← → no teclado) passam pelas outras imagens do mesmo grupo, na ordem da página
      (cópias só visuais, dentro de [aria-hidden="true"], não contam);
    - data-zoom-moldura: a imagem grande aparece no porta-retrato de madeira (.moldura de comum.css).
-   Um botão com data-zoom-abrir="nome" abre o grupo pela primeira imagem (ex.: "Ver certificados"). */
+   Um botão com data-zoom-abrir="nome" abre o grupo pela primeira imagem; com data-zoom-imagem="caminho" (o data-zoom
+   da imagem), abre o grupo nela (ex.: itens do menu "Ver certificados"). */
 (() => {
   let tela = null, voltar = null, grupo = [], atual = 0;
   const membros = nome => [...document.querySelectorAll('img[data-zoom-grupo]')]
@@ -250,7 +251,9 @@ const CONTATO = { whatsapp: '5522997556130' };
   document.addEventListener('click', e => {
     if (tela) return;
     const botao = e.target.closest('[data-zoom-abrir]');
-    const img = botao ? membros(botao.dataset.zoomAbrir)[0] : e.target.closest('img[data-zoom]');
+    const lista = botao ? membros(botao.dataset.zoomAbrir) : [];
+    const img = botao ? (lista.find(i => i.dataset.zoom === botao.dataset.zoomImagem) || lista[0])
+      : e.target.closest('img[data-zoom]');
     if (img) { e.preventDefault(); abrir(img); }
   });
   document.addEventListener('keydown', e => {

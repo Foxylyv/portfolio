@@ -36,7 +36,7 @@ Idioma.textos({
 
 
   certificados2: 'Certificates',
-  verCertificados: 'View certificates →',
+  verCertificados: 'View certificates ▾',
   habilidades: 'Skills',
   consultarTec: 'View technologies →',
   conversar: 'Let\'s talk?',

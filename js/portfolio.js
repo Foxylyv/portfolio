@@ -28,3 +28,33 @@
   montar();
   Idioma.aoMudar(montar);
 })();
+
+/* Menu do botão "Ver certificados": os certificados agrupados por área (AREAS_CERTIFICADOS, em
+   js/portfolio-certificados.js), cada um com quem emitiu e o ano. Clicar num item abre aquele certificado
+   no zoom (data-zoom-abrir + data-zoom-imagem, js/comum.js), com setas para os outros; "Ver todos" abre
+   pelo primeiro. Fecha com Esc, clique fora ou ao escolher. */
+(() => {
+  const caixa = document.querySelector('.cert-menu-caixa');
+  if (!caixa || typeof CERTIFICADOS === 'undefined') return;
+  const botao = caixa.querySelector('.cert-botao'), menu = caixa.querySelector('.cert-menu');
+  const abrirMenu = sim => { menu.hidden = !sim; botao.setAttribute('aria-expanded', sim); };
+  function montar() {
+    const grupos = AREAS_CERTIFICADOS.map(([area, pt, en]) => {
+      const itens = CERTIFICADOS.filter(c => c.area === area);
+      if (!itens.length) return '';
+      return `<div class="cert-menu-grupo"><p>${Idioma.t(pt, en)} <span>${itens.length}</span></p>
+        ${itens.map(c => `<button type="button" data-zoom-abrir="certificados" data-zoom-imagem="img/certificados/${c.id}-g.jpg">
+          <b>${Idioma.t(c.titulo[0], c.titulo[1])}</b><span>${c.emissor} · ${c.data.slice(0, 4)}</span></button>`).join('')}</div>`;
+    }).join('');
+    menu.innerHTML = `<div class="cert-menu-grade">${grupos}</div>
+      <button type="button" class="cert-menu-todos" data-zoom-abrir="certificados">${Idioma.t(
+        `Ver todos os ${CERTIFICADOS.length}, um por um →`, `View all ${CERTIFICADOS.length}, one by one →`)}</button>`;
+  }
+  montar();
+  Idioma.aoMudar(montar);
+  botao.addEventListener('click', () => abrirMenu(menu.hidden));
+  // escolheu um item: o zoom abre (comum.js) e o menu fecha
+  menu.addEventListener('click', e => { if (e.target.closest('[data-zoom-abrir]')) abrirMenu(false); });
+  document.addEventListener('click', e => { if (!caixa.contains(e.target)) abrirMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); botao.focus(); } });
+})();

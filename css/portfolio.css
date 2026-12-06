@@ -59,6 +59,29 @@ section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
 .cert-bloco { margin: 56px calc(50% - 50vw) 0; min-width: 0; }   /* min-width: a faixa (enorme) não estica a grade do topo */
 .cert-topo { max-width: var(--larg); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .cert-topo .rotulo { margin: 0; }
+/* menu do "Ver certificados" (js/portfolio.js): painel que desce do botão, certificados agrupados por área */
+.cert-menu-caixa { position: relative; }
+.cert-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; width: min(760px, calc(100vw - 48px));
+  max-height: min(70vh, 560px); overflow-y: auto; padding: 18px; border-radius: var(--raio);
+  background: var(--sup-1); border: 1px solid var(--linha-forte); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
+.cert-menu[hidden] { display: none; }
+.cert-menu-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px 20px; }
+.cert-menu-grupo p { margin: 0 0 6px; padding: 0 10px; font: 500 .7rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); }
+.cert-menu-grupo p span { color: var(--acento); }
+.cert-menu-grupo button { display: block; width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: var(--raio-p);
+  background: none; color: var(--texto); cursor: zoom-in; font: inherit; }
+.cert-menu-grupo button:hover, .cert-menu-grupo button:focus-visible { background: var(--sup-3); outline: none; }
+.cert-menu-grupo button b { display: block; font-weight: 500; font-size: .88rem; line-height: 1.3; }
+.cert-menu-grupo button span { font: 500 .7rem var(--f-mono); color: var(--texto-3); letter-spacing: .03em; }
+.cert-menu-todos { display: block; width: 100%; margin-top: 14px; padding: 10px; border: 1px solid var(--linha-forte); border-radius: var(--raio-p);
+  background: none; color: var(--acento); font: 600 .85rem var(--f-corpo); cursor: pointer; }
+.cert-menu-todos:hover, .cert-menu-todos:focus-visible { background: var(--sup-3); outline: none; }
+/* celular: o painel ocupa a largura da seção (preso ao .cert-topo, não ao botão) */
+@media (max-width: 640px) {
+  .cert-topo { position: relative; }
+  .cert-menu-caixa { position: static; }
+  .cert-menu { left: 24px; right: 24px; width: auto; padding: 12px; }
+}
 .cert-faixa { overflow: hidden; padding: 24px 0 40px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
