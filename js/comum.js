@@ -75,7 +75,8 @@ const MENU = [
   // link de uma seção; na página Estudos (rotas por #/) o estudos.js cuida do data-ancora
   const nome = ([pt, en]) => Idioma.t(pt, en);
   const link = (p, [id, pt, en]) => {
-    const aqui = p.pagina === atual;
+    // numa subpágina (ex.: tecnologias.html, data-subpagina) a aba do pai fica acesa, mas as seções levam ao arquivo do pai
+    const aqui = p.pagina === atual && !document.body.dataset.subpagina;
     const extra = p.pagina === 'estudos' && aqui ? ` data-ancora="${id}"` : '';
     return `<a href="${aqui ? '' : p.arquivo}#${id}" data-secao="${aqui ? id : ''}"${extra}>${Idioma.t(pt, en)}</a>`;
   };

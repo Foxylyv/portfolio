@@ -38,6 +38,7 @@ Idioma.textos({
   certificados2: 'Certificates',
   verCertificados: 'View certificates →',
   habilidades: 'Skills',
+  consultarTec: 'View technologies →',
   conversar: 'Let\'s talk?',
   conversar2: 'If you liked my work or have an opportunity, I\'d love to chat!',
 });

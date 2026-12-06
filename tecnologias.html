@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="As tecnologias usadas em cada projeto da Lívia Souza: jogos, sites, sistemas e estudos.">
+<title data-tr="titulo">Lívia Souza — Tecnologias</title>
+<link rel="icon" href="img/criativo/gato_fantasma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/comum.css?v=202612061206">
+<link rel="stylesheet" href="css/tecnologias.css?v=202612061206">
+</head>
+<body data-pagina="portfolio" data-subpagina="tecnologias">
+<header class="barra">
+  <a class="barra-marca" href="index.html"><img src="img/livia.jpg" alt=""><span>Lívia Souza</span></a>
+  <nav class="barra-paginas" aria-label="Menu do site">
+    <a href="index.html" aria-current="page">Portfólio</a><a href="criativo.html">Criativo</a><a href="estudos.html">Estudos</a>
+  </nav>
+  <div class="barra-direita">
+    <button class="barra-menu" aria-expanded="false" aria-controls="painel-site" aria-label="Todos os links do site">☰</button>
+  </div>
+</header>
+
+<main>
+  <div class="tec-topo">
+    <a class="tec-voltar" href="index.html#projetos" data-tr="voltar">← Voltar ao portfólio</a>
+    <p class="rotulo" data-tr="rotulo">Tecnologias</p>
+    <h1 data-tr="h1">O que usei em cada projeto</h1>
+    <p class="lead" data-tr="lead">Linguagens, engines, bibliotecas e ferramentas de todos os meus projetos: jogos, sites, sistemas e estudos.</p>
+    <nav class="tec-indice" id="tec-indice" aria-label="Projetos"></nav>
+  </div>
+
+  <section id="resumo">
+    <h2 class="titulo-secao" data-tr="resumo">Resumo por área</h2>
+    <div class="tec-resumo" id="tec-resumo"></div>
+  </section>
+
+  <section id="por-projeto">
+    <h2 class="titulo-secao" data-tr="porProjeto">Por projeto</h2>
+    <div class="tec-projetos" id="tec-projetos"></div>
+  </section>
+</main>
+
+<footer class="rodape-comum">
+  <nav aria-label="Páginas"><a href="index.html" data-tr="pg-portfolio">Portfólio</a><a href="criativo.html" data-tr="pg-criativo">Criativo</a><a href="estudos.html" data-tr="pg-estudos">Estudos</a></nav>
+  <p>© 2026 Lívia Souza</p>
+</footer>
+
+<script src="js/comum.js?v=202612061206"></script>
+<script>
+Idioma.textos({
+  titulo: 'Lívia Souza — Technologies',
+  voltar: '← Back to the portfolio',
+  rotulo: 'Technologies',
+  h1: 'What I used in each project',
+  lead: 'Languages, engines, libraries and tools from all my projects: games, websites, systems and studies.',
+  resumo: 'Overview by area',
+  porProjeto: 'By project',
+});
+Idioma.atributos({ 'Projetos': 'Projects' });
+</script>
+<script src="js/tecnologias-dados.js?v=202612061206"></script>
+<script src="js/tecnologias.js?v=202612061206"></script>
+</body>
+</html>

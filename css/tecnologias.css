@@ -1,0 +1,38 @@
+/* tecnologias.css · página Tecnologias (aberta pelo botão "Consultar tecnologias" do Portfólio).
+   Cores, letras, barra, botões e etiquetas em comum.css. */
+main { max-width: var(--larg); margin: 0 auto; padding: calc(var(--barra-alt) + 48px) 24px 32px; }
+
+.tec-topo { padding-bottom: 40px; border-bottom: 1px solid var(--linha); }
+.tec-voltar { display: inline-block; margin-bottom: 28px; font-size: .9rem; color: var(--texto-2); text-decoration: none; }
+.tec-voltar:hover { color: var(--acento); }
+.tec-topo h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 700; line-height: 1.1; margin: 0; }
+.tec-indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.tec-indice a { font: 500 .8rem var(--f-mono); padding: 6px 12px; border-radius: var(--raio-p); color: var(--texto-2);
+  background: var(--sup-1); border: 1px solid var(--linha); text-decoration: none; transition: .15s; }
+.tec-indice a:hover { color: var(--acento); border-color: var(--acento); }
+
+main > section { padding-top: 64px; }
+
+/* resumo: um cartão por área */
+.tec-resumo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.tec-grupo { padding: 20px 22px; }
+.tec-grupo h3 { margin: 0 0 14px; font-size: 1rem; font-weight: 600; }
+
+/* projetos: título à esquerda, tabela de partes à direita */
+.tec-projetos { display: grid; gap: 20px; }
+.tec-projeto { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 28px; scroll-margin-top: calc(var(--barra-alt) + 20px); }
+.tec-projeto h3 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.tec-projeto small { display: block; margin-top: 6px; color: var(--texto-3); font-size: .8rem; }
+.tec-projeto header p { margin: 14px 0 0; color: var(--texto-2); font-size: .94rem; }
+.tec-projeto dl { margin: 0; }
+.tec-projeto dl div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid var(--linha); }
+.tec-projeto dl div:first-child { border-top: 0; padding-top: 0; }
+.tec-projeto dt { font: 500 .75rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--acento); padding-top: 3px; }
+.tec-projeto dd { margin: 0; color: var(--texto); font-size: .94rem; }
+
+@media (max-width: 860px) {
+  .tec-projeto { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+}
+@media (max-width: 520px) {
+  .tec-projeto dl div { grid-template-columns: 1fr; gap: 2px; }
+}
