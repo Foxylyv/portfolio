@@ -69,20 +69,27 @@ section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
 .cert-faixa:has(:focus-visible) .cert-trilho { animation-play-state: paused; }
 @keyframes cert-anda { to { transform: translateX(-50%); } }
 
-.cert { margin: 0 40px 0 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; outline: none; cursor: zoom-in; }
-.cert figcaption { max-width: 300px; text-align: center; line-height: 1.35; }
+.cert { margin: 0 32px 0 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; outline: none; cursor: zoom-in; }
+.cert figcaption { max-width: 250px; text-align: center; line-height: 1.35; }
 .cert figcaption b { display: block; font-weight: 600; font-size: .9rem; color: var(--texto); }
 .cert figcaption span { font: 500 .72rem var(--f-mono); color: var(--texto-3); letter-spacing: .04em; }
 
-.cert .passe img { display: block; height: 190px; width: auto; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+/* todos os quadros do mesmo tamanho (formato A4 deitado, --proporcao da .moldura); o certificado cabe inteiro dentro,
+   sem cortar, e a sobra é o próprio passe-partout creme. O contorno fino segue a imagem (drop-shadow), não a caixa. */
+.cert .passe img { display: block; height: 150px; width: auto; aspect-ratio: var(--proporcao); object-fit: contain;
+  filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .45)); }
 .cert:hover .moldura, .cert:focus-visible .moldura { transform: translateY(-6px) rotate(-.6deg);
   box-shadow: 0 22px 36px rgba(0, 0, 0, .6), 0 4px 8px rgba(0, 0, 0, .4), 0 0 0 1px #24160b; }
 .cert:focus-visible figcaption b { color: var(--acento); }
 
+/* quadro da faixa um pouco mais estreito que o do zoom (comum.css: --m 18px, passe 14px) */
+.cert .moldura { --m: 15px; }
+.cert .passe { padding: 11px; }
+
 @media (max-width: 640px) {
-  .cert .moldura { --m: 13px; }
-  .cert .passe { padding: 10px; }
-  .cert .passe img { height: 140px; }
+  .cert .moldura { --m: 12px; }
+  .cert .passe { padding: 9px; }
+  .cert .passe img { height: 120px; }
   .cert { margin-right: 28px; }
 }
 /* quem pede menos movimento: sem rolar sozinha; arrasta para o lado, sem a cópia repetida */

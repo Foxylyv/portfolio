@@ -216,6 +216,7 @@ h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.02em; line-height:
    (::before e ::after, recortados em trapézio). --m = largura da régua. */
 .moldura {
   --m: 18px;                                   /* largura da régua de madeira */
+  --proporcao: 1.414;                          /* formato da abertura: A4 deitado (todos os quadros iguais) */
   /* veio: riscos finos em dois ritmos que não se repetem juntos (5 e 13 px), mais as manchas largas da tábua */
   --veio-a: rgba(28, 12, 3, .38) 0 1px, transparent 1px 5px;
   --veio-b: rgba(255, 210, 160, .10) 0 2px, transparent 2px 6px, rgba(28, 12, 3, .22) 6px 7px, transparent 7px 13px;
@@ -260,8 +261,9 @@ body.zoom-aberto { overflow: hidden; }
 /* emoldurada: régua mais larga; a imagem desconta régua + passe-partout para caber na tela */
 .zoom-quadro.moldura { --m: 26px; }
 .zoom-passe.passe { padding: 20px; }
-.zoom-quadro.moldura .zoom-img { max-height: calc(100vh - 100px - 2 * 26px - 2 * 20px); max-width: calc(100vw - 168px - 2 * 26px - 2 * 20px);
-  border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.zoom-quadro.moldura .zoom-img { --alt: min(100vh - 100px - 2 * 26px - 2 * 20px, (100vw - 168px - 2 * 26px - 2 * 20px) / var(--proporcao));
+  height: var(--alt); width: calc(var(--alt) * var(--proporcao)); max-width: none; max-height: none; object-fit: contain;
+  border-radius: 0; box-shadow: none; filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .45)); }   /* quadro do mesmo tamanho para todos */
 .zoom-fechar, .zoom-seta { position: absolute; border-radius: var(--raio-p); background: var(--sup-2); border: 1px solid var(--linha-forte);
   color: var(--texto); cursor: pointer; transition: background .15s, border-color .15s; }
 .zoom-fechar { top: 16px; right: 20px; width: 40px; height: 40px; font-size: 22px; }
@@ -271,7 +273,7 @@ body.zoom-aberto { overflow: hidden; }
 @media (max-width: 640px) {
   .zoom-tela { padding: 16px 12px 84px; }
   .zoom-quadro.moldura { --m: 14px; } .zoom-passe.passe { padding: 10px; }
-  .zoom-quadro.moldura .zoom-img { max-width: calc(100vw - 24px - 2 * 14px - 2 * 10px); max-height: calc(100vh - 160px); }
+  .zoom-quadro.moldura .zoom-img { --alt: min(100vh - 160px, (100vw - 24px - 2 * 14px - 2 * 10px) / var(--proporcao)); }
   .zoom-seta { top: auto; bottom: 16px; transform: none; width: 56px; height: 48px; }
   .zoom-seta.anterior { left: calc(50% - 64px); } .zoom-seta.proxima { right: calc(50% - 64px); }
 }
