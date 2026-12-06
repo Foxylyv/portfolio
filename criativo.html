@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tr="titulo">Lívia Souza · Criativo</title>
+<meta name="description" content="Desenhos, modelagem 3D, jogos, casas e cenários de Lívia Souza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://foxylyv.github.io/portfolio/criativo.html">
+<meta property="og:title" content="Lívia Souza — Criativo">
+<meta property="og:description" content="Desenhos, modelagem 3D, jogos, casas e cenários de Lívia Souza.">
+<meta property="og:image" content="https://foxylyv.github.io/portfolio/og-criativo-0512.jpg">
+<meta property="og:image:secure_url" content="https://foxylyv.github.io/portfolio/og-criativo-0512.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lívia Souza — desenhos, 3D e jogos">
+<meta property="og:site_name" content="Lívia Souza">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://foxylyv.github.io/portfolio/og-criativo-0512.jpg">
+<link rel="icon" href="img/criativo/gato_fantasma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/comum.css?v=202612052256">
+<link rel="stylesheet" href="css/criativo.css?v=202612052256">
+</head>
+<body data-pagina="criativo">
+
+<header class="barra">
+  <a class="barra-marca" href="index.html"><img src="img/livia.jpg" alt=""><span>Lívia Souza</span></a>
+  <nav class="barra-paginas" aria-label="Menu do site">
+    <a href="index.html">Portfólio</a><a href="criativo.html" aria-current="page">Criativo</a><a href="estudos.html">Estudos</a>
+  </nav>
+  <div class="barra-direita">
+    <button class="barra-menu" aria-expanded="false" aria-controls="painel-site" aria-label="Todos os links do site">☰</button>
+  </div>
+</header>
+
+<!-- ===== TOPO ===== -->
+<header class="hero" id="topo">
+  <div class="hero-texto">
+    <p class="rotulo" data-tr="rotuloTopo">Criativo · arte e jogos</p>
+    <h1 data-tr="h1">Desenho, modelagem 3D e mundos de jogo.</h1>
+    <p class="hero-frase" data-tr="frase">Artista e desenvolvedora de jogos. Aqui ficam meus desenhos, meus modelos 3D e os mundos que estou criando.</p>
+    <ul class="etiquetas" data-tr="papeis"><li>Desenho</li><li>Modelagem 3D</li><li>Construção de mundos</li><li>Jogos</li></ul>
+    <div class="botoes">
+      <a href="#galeria" class="botao primario" data-tr="verArtes">Ver a galeria</a>
+      <a href="#mundos" class="botao" data-tr="verMundos">Projetos de jogo</a>
+    </div>
+  </div>
+  <figure class="hero-eu">
+    <button class="hero-img" data-abrir="eu" aria-label="Ver o desenho EU em tamanho grande">
+      <img src="img/criativo/eu_melhorado.webp" alt="Autorretrato da Lívia como bruxinha de chapéu roxo, segurando um grimório da lua, com um gatinho fantasma ao lado">
+    </button>
+    <figcaption data-tr="notaEu"><b>EU</b> · autorretrato · Krita, 2026</figcaption>
+  </figure>
+</header>
+
+<!-- ===== MUNDOS (projetos) ===== -->
+<section class="mundos" id="mundos">
+  <p class="rotulo" data-tr="rot1">01 · Mundos</p>
+  <h2 class="titulo-secao" data-tr="tit1">Mundos que estou construindo</h2>
+  <div id="listaMundos"></div>
+</section>
+
+<!-- ===== GALERIA estilo ArtStation ===== -->
+<section class="galeria" id="galeria">
+  <div class="galeria-topo">
+    <div><p class="rotulo" data-tr="rot2">02 · Galeria</p>
+    <h2 class="titulo-secao" data-tr="tit2">Galeria</h2></div>
+    <div class="filtros filtros-sobrios" id="filtros" role="tablist" aria-label="Filtrar artes"></div>
+  </div>
+  <p class="dica" data-tr="dica">Clique numa arte para ver em tamanho grande. O ♥ guarda as suas favoritas.</p>
+  <div class="mural" id="mural"></div>
+  <div class="ver-mais"><button class="botao" id="verMais" hidden></button></div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="sobre" id="sobre">
+  <div class="sobre-cartao">
+    <figure class="sobre-arte">
+      <img src="img/criativo/gatinho.jpg" alt="Desenho de um gatinho laranja pensando">
+    </figure>
+    <div class="sobre-txt" data-tr="sobre">
+      <p class="rotulo">03 · Sobre</p>
+      <h2>Quem desenha essas coisas?</h2>
+      <p>Sou a Lívia. Gosto de jogos que parecem um refúgio, onde dá vontade de ficar mais um pouco.</p>
+      <p>Começo quase tudo no papel (ou no Krita), passo pro Blender e termino dentro da Unity, até o desenho virar um lugar que dá pra andar.</p>
+    </div>
+    <div class="sobre-ferr">
+      <h3 data-tr="pocao">Ferramentas</h3>
+      <ul class="pocao etiquetas">
+        <li>Krita</li><li>Blender</li><li>Unity</li><li>C#</li><li>pixel art</li><li>low-poly</li><li>HTML · CSS · JS</li><li data-tr="cafe">muito café</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<footer class="contato" id="contato">
+  <p class="rotulo" data-tr="rot4">04 · Contato</p>
+  <h2 class="titulo-secao" data-tr="juntos">Vamos criar alguma coisa juntos?</h2>
+  <div class="contatos">
+    <a class="botao" data-zap href="#">WhatsApp</a>
+    <a class="botao" href="mailto:liviasouza311@gmail.com">E-mail</a>
+    <a class="botao" href="https://github.com/Foxylyv" target="_blank" rel="noopener">GitHub</a>
+    <a class="botao" href="https://www.linkedin.com/in/livia-souza-dev01001" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+<footer class="rodape-comum">
+  <nav aria-label="Páginas"><a href="index.html" data-tr="pg-portfolio">Portfólio</a><a href="criativo.html" data-tr="pg-criativo">Criativo</a><a href="estudos.html" data-tr="pg-estudos">Estudos</a></nav>
+  <p data-tr="rodape">© 2026 Lívia Souza · feito à mão, com café e um pouquinho de magia ☾</p>
+</footer>
+
+<!-- lightbox -->
+<div class="caixa" id="caixa" hidden>
+  <button class="caixa-fechar" data-fechar aria-label="Fechar">✕</button>
+  <button class="caixa-seta ant" id="cxAnt" aria-label="Anterior">←</button>
+  <figure class="caixa-fig"><img id="cxImg" alt=""></figure>
+  <aside class="caixa-info">
+    <span class="caixa-cat" id="cxCat"></span>
+    <h3 id="cxTit"></h3>
+    <p id="cxTxt"></p>
+    <time class="caixa-data" id="cxData"></time>
+    <ul class="caixa-tags" id="cxTags"></ul>
+    <button class="coracao" id="cxCor" aria-label="Curtir">♥ <span></span></button>
+  </aside>
+  <button class="caixa-seta prox" id="cxProx" aria-label="Próxima">→</button>
+</div>
+
+<script src="js/comum.js?v=202612052256"></script>
+<script src="js/criativo-obras.js?v=202612052256"></script>
+<script src="js/criativo-ingles.js?v=202612052256"></script>
+<script src="js/criativo.js?v=202612052256"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* portfolio.css · página Portfólio. Cores, letras, barra, botões e etiquetas em comum.css. */
+section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
+
+/* topo: a apresentação (foto + "Oi, eu sou a Lívia") vem de comum.css */
+.hero { min-height: 86vh; display: grid; align-content: center; padding-top: calc(var(--barra-alt) + 32px); padding-bottom: 48px; }
+/* o Portfólio é a vitrine: título maior que o dos Estudos */
+.hero .heroi { padding: 0; border: 0; }
+/* foto retangular à direita, como nos Estudos, mas menor */
+.hero .heroi { grid-template-columns: 1fr 280px; gap: 64px; }
+.hero .retrato img { aspect-ratio: 4 / 4.8; }
+.hero .retrato figcaption { left: 10px; bottom: 10px; padding: 8px 12px; }
+@media (max-width: 960px) { .hero .heroi { grid-template-columns: 1fr; gap: 32px; } .hero .retrato { max-width: 260px; } }
+.hero h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); }
+.hero .lead { font-size: 1.12rem; }
+/* faixa de ferramentas logo abaixo do topo */
+.faixa-ferramentas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; max-width: var(--larg); margin: 0 auto; padding: 22px 24px;
+  border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); font: 500 .8rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); }
+
+/* sobre */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+#sobre p { color: var(--texto-2); }
+#sobre .etiquetas { padding-top: 8px; }
+.tl { display: grid; gap: 0; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--sup-1); overflow: hidden; }
+.step { display: flex; gap: 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--linha); }
+.step:first-child { border-top: 0; }
+.step i { font-style: normal; font: 600 0.85rem var(--f-mono); color: var(--acento); background: var(--acento-fundo); width: 42px; height: 42px; border-radius: var(--raio-p); display: grid; place-items: center; flex: none; }
+.step b { display: block; font-weight: 600; } .step small { color: var(--texto-2); }
+
+/* projetos */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; background: var(--sup-1); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; transition: border-color .15s; }
+.card:hover { border-color: var(--linha-forte); }
+.thumb { height: 210px; overflow: hidden; background: var(--sup-2); border-bottom: 1px solid var(--linha); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.card:hover .thumb img { transform: scale(1.02); }
+.card h3 { margin: 18px 20px 0; font-size: 1.1rem; font-weight: 600; }
+.card small { margin: 4px 20px 0; color: var(--texto-3); display: block; font-size: .8rem; }
+.card p { margin: 10px 20px; color: var(--texto-2); font-size: .92rem; }
+.card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 20px 8px; }
+.card .tags span { font: 500 .72rem var(--f-mono); padding: 3px 9px; border-radius: var(--raio-p); color: var(--texto-2); background: var(--sup-2); border: 1px solid var(--linha); }
+.card .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: auto 20px 20px; padding-top: 12px; border-top: 1px solid var(--linha); }
+.card .links a { font-weight: 600; font-size: .88em; color: var(--texto); text-decoration: none; }
+.card .links a:hover { color: var(--acento); }
+
+/* habilidades e contato */
+.skills span { font: 500 .85rem var(--f-corpo); padding: 8px 14px; color: var(--texto); background: var(--sup-1); }
+#contato p { color: var(--texto-2); }
+.contact { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.contact a { display: inline-flex; align-items: center; gap: 10px; background: var(--sup-2); border: 1px solid var(--linha-forte); color: var(--texto); padding: 10px 18px; border-radius: var(--raio-p); text-decoration: none; font-weight: 600; font-size: .92rem; transition: .15s; }
+.contact a:hover { border-color: var(--acento); color: var(--acento); }
+.contact svg { width: 17px; height: 17px; flex: none; fill: currentColor; }
+
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; gap: 40px; }
+}

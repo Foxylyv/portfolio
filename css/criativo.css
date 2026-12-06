@@ -1,0 +1,138 @@
+/* criativo.css · página Criativo. Cores, letras, barra, botões e etiquetas em comum.css.
+   Mesmo visual sóbrio das outras páginas; a arte dela é que dá a cor. */
+body.travado { overflow: hidden; }
+button { background: none; border: 0; padding: 0; }
+
+section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
+
+/* ===== topo: texto + o autorretrato EU num quadro ===== */
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; min-height: 82vh;
+  padding-top: calc(var(--barra-alt) + 48px); border-bottom: 1px solid var(--linha); }
+.hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); font-weight: 700; margin: 0 0 18px; }
+.hero-frase { color: var(--texto-2); font-size: 1.08rem; max-width: 34em; margin: 0 0 22px; }
+.hero-texto .etiquetas { padding: 0; margin: 0; }
+.hero-eu { margin: 0; justify-self: end; width: min(100%, 440px); }
+.hero-img { display: block; width: 100%; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); cursor: zoom-in;
+  background: radial-gradient(80% 70% at 50% 40%, var(--sup-3), var(--sup-1)); }
+.hero-img img { width: 100%; aspect-ratio: 1 / 1.05; object-fit: contain; padding: 18px 18px 0; transition: transform .4s; }
+.hero-img:hover img { transform: scale(1.02); }
+.hero-eu figcaption { margin-top: 10px; font: 500 .78rem var(--f-mono); color: var(--texto-3); }
+.hero-eu figcaption b { color: var(--texto-2); }
+
+/* ===== mundos (projetos de jogo) ===== */
+.mundo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding: 32px 0; border-top: 1px solid var(--linha); }
+.mundo:first-child { border-top: 0; padding-top: 0; }
+.mundo.dir { grid-template-columns: 1fr 1.2fr; }
+.mundo.dir .mundo-fotos { order: 2; }
+/* uma foto grande e duas menores, alinhadas numa grade */
+.mundo-fotos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; aspect-ratio: 16 / 10; }
+.mf { position: relative; overflow: hidden; border-radius: var(--raio-p); border: 1px solid var(--linha); background: var(--sup-2); cursor: zoom-in; }
+.mf0 { grid-row: 1 / 3; }
+.mf img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mf:hover img { transform: scale(1.03); }
+.mundo h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; margin: 0; }
+.mundo .sub { color: var(--acento); font-weight: 500; margin: 4px 0 14px; }
+.mundo-txt > p:not(.sub):not(.ferr) { color: var(--texto-2); }
+.mundo .ferr { font: 500 .74rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); border-top: 1px solid var(--linha); padding-top: 12px; margin-bottom: 16px; }
+.mundo .ferr time { float: right; text-transform: none; letter-spacing: 0; }
+
+/* ===== galeria ===== */
+.galeria-topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 8px; }
+.galeria-topo .titulo-secao { margin-bottom: 0; }
+.dica { color: var(--texto-3); font-size: .9rem; margin: 12px 0 24px; }
+.mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-flow: dense; gap: 10px; }
+.obra[hidden] { display: none; }
+.ver-mais { display: flex; justify-content: center; margin-top: 20px; }
+.ver-mais .botao[hidden] { display: none; }
+.obra { position: relative; display: flex; flex-direction: column; margin: 0; min-width: 0;
+  background: var(--sup-1); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden;
+  transition: border-color .15s; opacity: 0; translate: 0 16px; }
+.obra.visto { opacity: 1; translate: 0 0; transition: opacity .5s var(--d), translate .5s var(--d), border-color .15s; }
+.obra:hover { border-color: var(--linha-forte); }
+/* todas as miniaturas no mesmo formato (quadrado); a arte inteira aparece ao abrir */
+.obra-img { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--sup-2); cursor: zoom-in; }
+.obra-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.obra:hover .obra-img img { transform: scale(1.04); }
+.obra figcaption { display: flex; flex-direction: column; gap: 1px; padding: 8px 34px 9px 10px; min-width: 0; }
+.obra figcaption b, .obra figcaption small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obra figcaption b { font-weight: 600; font-size: .84rem; line-height: 1.35; }
+.obra figcaption small { font: 500 .64rem var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-3); }
+.obra figcaption time { display: none; }   /* a data aparece ao abrir a arte */
+/* a arte em destaque ocupa 2×2 na grade */
+.obra.destaque { grid-column: span 2; grid-row: span 2; }
+.obra.destaque .obra-img { position: relative; aspect-ratio: auto; flex: 1; min-height: 0; }
+.obra.destaque .obra-img img { position: absolute; inset: 0; object-fit: contain; padding: 8px; }   /* a imagem não estica a linha */
+/* destaque: o selo dourado é uma das nuances criativas */
+.obra.destaque { border-color: rgba(212, 176, 106, .45); }
+.obra.destaque::after { content: attr(data-selo); position: absolute; top: 10px; left: 10px; padding: 2px 8px; border-radius: var(--raio-p);
+  font: 600 .68rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: #1a1408; background: var(--ouro); }
+
+.coracao { position: absolute; right: 10px; bottom: 10px; font-size: 15px; color: var(--texto-3); display: flex; gap: 4px; align-items: center; transition: color .15s, transform .15s; }
+.coracao span { font: 500 .72rem var(--f-mono); }
+.coracao:hover { color: #e48aa8; transform: scale(1.15); }
+.coracao.on { color: #e48aa8; }
+
+/* ===== sobre ===== */
+.sobre-cartao { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 44px; align-items: center; padding: 40px;
+  background: var(--sup-1); border: 1px solid var(--linha); border-radius: var(--raio);
+  opacity: 0; translate: 0 16px; transition: opacity .5s, translate .5s; }
+.sobre-cartao.visto { opacity: 1; translate: 0 0; }
+.sobre-arte { margin: 0; border-radius: var(--raio-p); overflow: hidden; background: #f1ebe2; border: 1px solid var(--linha); }
+.sobre-arte img { width: 100%; mix-blend-mode: multiply; }
+.sobre-txt h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; margin: 0 0 16px; }
+.sobre-txt p:not(.rotulo) { color: var(--texto-2); margin: 0 0 12px; }
+.sobre-ferr h3 { font: 500 .75rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); margin: 0 0 12px; }
+.pocao { padding: 0; margin: 0; }
+.pocao li:last-child { color: var(--ouro); border-color: rgba(212, 176, 106, .4); }
+
+/* ===== contato ===== */
+.contato { max-width: var(--larg); margin: 0 auto; padding: 60px 24px 40px; }
+.contatos { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ===== aparecer ao rolar ===== */
+.mundo { opacity: 0; translate: 0 16px; transition: opacity .5s, translate .5s; }
+.mundo.visto { opacity: 1; translate: 0 0; }
+
+/* ===== lightbox ===== */
+.caixa { position: fixed; inset: 0; z-index: 100; background: rgba(8, 9, 12, .96);
+  display: grid; grid-template-columns: 56px 1fr 340px 56px; align-items: center; gap: 20px; padding: 30px; }
+.caixa[hidden] { display: none; }
+.caixa-fig { margin: 0; height: calc(100vh - 60px); min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.caixa-fig img { width: auto; height: auto; max-height: 100%; max-width: 100%; object-fit: contain; border-radius: var(--raio-p); }
+.caixa-info { position: relative; background: var(--sup-1); border: 1px solid var(--linha); padding: 26px 24px 64px; border-radius: var(--raio); }
+.caixa-info h3 { font-size: 1.6rem; font-weight: 700; margin: 6px 0 12px; }
+.caixa-info p { color: var(--texto-2); }
+.caixa-cat { font: 500 .72rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--acento); }
+.caixa-tags { padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.caixa-tags li { list-style: none; font: 500 .74rem var(--f-mono); padding: 3px 9px; border-radius: var(--raio-p); background: var(--sup-2); border: 1px solid var(--linha); color: var(--texto-2); }
+.caixa-data { display: block; margin-top: 10px; font: .78rem var(--f-mono); color: var(--texto-3); }
+.caixa-info .coracao { font-size: 22px; right: 20px; bottom: 16px; }
+.caixa-seta { width: 48px; height: 48px; border-radius: var(--raio-p); background: var(--sup-2); border: 1px solid var(--linha-forte); color: var(--texto); font-size: 20px; }
+.caixa-seta:hover { background: var(--sup-3); }
+.caixa-seta.ant { grid-column: 1; } .caixa-seta.prox { grid-column: 4; grid-row: 1; }
+.caixa-fechar { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: var(--raio-p); background: var(--sup-2); border: 1px solid var(--linha-forte); color: #fff; z-index: 2; }
+
+/* ===== telas menores ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; min-height: 0; }
+  .hero-eu { justify-self: start; width: min(100%, 360px); }
+  .mundo, .mundo.dir { grid-template-columns: 1fr; gap: 24px; }
+  .mundo.dir .mundo-fotos { order: 0; }
+  .sobre-cartao { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
+  .sobre-arte { width: 160px; }
+  .caixa { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; overflow-y: auto; padding: 70px 14px 20px; }
+  .caixa-fig { grid-column: 1 / 3; height: 55vh; }
+  .caixa-info { grid-column: 1 / 3; grid-row: 2; }
+  .caixa-seta.ant { grid-row: 3; grid-column: 1; justify-self: start; } .caixa-seta.prox { grid-row: 3; grid-column: 2; justify-self: end; }
+}
+@media (max-width: 600px) {
+  .mural { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .obra figcaption { padding: 6px 8px 7px; }
+  .obra figcaption b { font-size: .72rem; }
+  .obra figcaption small { display: none; }
+  .obra .coracao { display: none; }   /* no celular curte-se dentro da arte aberta */
+  .coracao { right: 8px; bottom: 8px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obra, .mundo, .sobre-cartao { opacity: 1; translate: 0 0; }
+}
