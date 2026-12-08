@@ -200,6 +200,34 @@ button.projeto-img:hover img { transform: scale(1.05); }
   .projeto .links { grid-column: 2; }
 }
 
+/* ===== cartão de visita (Portfólio e Estudos; montado pelo js/comum.js) ===== */
+.cartao-visita { max-width: var(--larg); margin: 56px auto 0; padding: 0 24px; }
+.cv-face .mono { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+.cv-face { position: relative; border-radius: var(--raio); aspect-ratio: 16 / 7; display: grid; place-items: center;
+  background: var(--sup-1); border: 1px solid var(--linha); overflow: hidden; }
+.cv-face::before { /* fio fino de destaque no alto do cartão */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--acento), transparent 60%); }
+.cv-conteudo { display: grid; grid-template-columns: auto 1fr auto; gap: 5%; align-items: center; width: 88%; }
+.cv-foto { width: clamp(100px, 16vw, 170px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 1px solid var(--linha-forte); }
+.cv-rotulo { color: var(--texto-3); text-transform: uppercase; letter-spacing: 0.16em; margin: 0 0 6px; }
+.cv-nome { font-weight: 700; font-size: clamp(1.3rem, 2.8vw, 2rem); letter-spacing: 0.06em; margin: 0; white-space: nowrap; }
+.cv-cargo { margin: 0.2em 0 0; font-size: clamp(0.7rem, 1.2vw, 0.9rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--acento); }
+.cv-contatos { list-style: none; margin: 1.3em 0 1em; padding: 0; display: grid; gap: 0.6em; font-size: clamp(0.78rem, 1.2vw, 0.95rem); }
+.cv-contatos .mono { display: block; color: var(--texto-3); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; }
+.cv-contatos a { color: var(--texto); border-bottom: 1px solid var(--linha-forte); transition: 0.15s; }
+.cv-contatos a:hover { border-color: var(--acento); }
+.cv-ferramentas { color: var(--texto-2); margin: 0; }
+.cv-areas-bloco { padding-left: 1.6em; border-left: 1px solid var(--linha); }
+.cv-areas { list-style: none; margin: 0.4em 0 0; padding: 0; display: grid; gap: 0.6em; font-size: clamp(0.62rem, 1vw, 0.78rem); letter-spacing: 0.1em; white-space: nowrap; text-transform: uppercase; color: var(--texto-2); }
+.cv-areas li::before { content: "▸"; color: var(--acento); margin-right: 0.7em; }
+
+@media (max-width: 700px) {
+  .cv-face { aspect-ratio: auto; }
+  .cv-conteudo { grid-template-columns: 1fr; justify-items: center; gap: 24px; padding: 40px 0 44px; text-align: center; }
+  .cv-areas-bloco { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--linha); text-align: left; }
+  .cv-areas-bloco .cv-rotulo { text-align: center; }
+}
+
 /* ===== aparecer ao rolar (discreto) ===== */
 .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
 .reveal.in { opacity: 1; transform: none; }

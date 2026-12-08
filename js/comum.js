@@ -152,6 +152,38 @@ Idioma.atributos({ 'Páginas': 'Pages', 'Menu do site': 'Site menu', 'Todos os l
 // os dicionários das páginas carregam depois deste arquivo: o primeiro desenho espera por eles
 document.addEventListener('DOMContentLoaded', () => { if (Idioma.ingles) Idioma.atualizar(); });
 
+/* ===== cartão de visita (Portfólio e Estudos): montado em <section class="cartao-visita"> ===== */
+(() => {
+  const lugar = document.querySelector('.cartao-visita');
+  if (!lugar) return;
+  const t = Idioma.t;
+  const montar = () => {
+    const areas = [['Desenvolvimento de jogos', 'Game development'], ['Engenharia de software', 'Software engineering'],
+      ['Ciência de dados', 'Data science'], ['Inteligência artificial', 'Artificial intelligence'], ['Tecnologia', 'Technology'], ['Inovação', 'Innovation']];
+    lugar.innerHTML = `
+    <div class="cv-face"><div class="cv-conteudo">
+      <img src="img/livia.jpg" alt="Lívia Souza" class="cv-foto">
+      <div class="cv-info">
+        <p class="mono cv-rotulo">${t('Cartão de visita', 'Business card')}</p>
+        <h2 class="cv-nome">LÍVIA SOUZA</h2>
+        <p class="cv-cargo">${t('Artista e game developer', 'Artist and game developer')}</p>
+        <ul class="cv-contatos">
+          <li><span class="mono">${t('Portfólio', 'Portfolio')}</span><a href="index.html">${t('portfólio', 'portfolio')}</a> · <a href="criativo.html">${t('criativo', 'creative')}</a> · <a href="estudos.html">${t('estudos', 'studies')}</a></li>
+          <li><span class="mono">GitHub</span><a href="https://github.com/Foxylyv" target="_blank" rel="noopener">github.com/Foxylyv</a></li>
+        </ul>
+        <p class="cv-ferramentas mono">Unity · Blender · Krita · Python · C#</p>
+      </div>
+      <div class="cv-areas-bloco">
+        <p class="mono cv-rotulo">${t('Áreas', 'Areas')}</p>
+        <ul class="cv-areas">${areas.map(([pt, en]) => `<li>${t(pt, en)}</li>`).join('')}</ul>
+      </div>
+    </div></div>`;
+  };
+  montar();
+  Idioma.aoMudar(montar);
+})();
+Idioma.atributos({ 'Cartão de visita': 'Business card' });
+
 /* ===== WhatsApp: botão flutuante nas 3 páginas, com mensagem pronta =====
    O número fica SÓ aqui (só números: 55 + DDD + número). Vazio = o botão não aparece.
    Também vira link do WhatsApp qualquer <a data-zap> do HTML (ex.: na seção de contato). */

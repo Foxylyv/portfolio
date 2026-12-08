@@ -289,20 +289,6 @@ const CONEXOES_EN = {
 // textos fixos do estudos.html (data-tr)
 Idioma.textos({
   titulo: "Lívia Souza — Studies",
-  "cv-rotulo": "Business card",
-  "cv-cargo": "Artist and game developer",
-  "cv-contatos": `
-            <li><span class="mono">Portfolio</span><a href="index.html">portfolio</a> · <a href="criativo.html">creative</a></li>
-            <li><span class="mono">GitHub</span><a href="https://github.com/Foxylyv" target="_blank" rel="noopener">github.com/Foxylyv</a></li>
-            <li><span class="mono">Studies</span><a href="#/" data-ancora="estudos" id="cv-estudos">studies</a></li>`,
-  "cv-areas-rot": "Areas",
-  "cv-areas": `
-            <li>Game development</li>
-            <li>Software engineering</li>
-            <li>Data science</li>
-            <li>Artificial intelligence</li>
-            <li>Technology</li>
-            <li>Innovation</li>`,
   "rodape-est": "© 2026 Lívia Souza · Studies on computing, creativity and experimentation.",
   creditos: "Research and writing with the support of artificial intelligence · Public-domain engravings; credits inside each PDF.",
 });

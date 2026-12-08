@@ -105,19 +105,6 @@
     desenhar();
   }
 
-  /* ---------- Cartão de visita ---------- */
-
-  function cartaoVisita() {
-    const cv = document.getElementById("cv");
-    if (!cv) return;
-    const contar = () => {
-      const el = document.getElementById("cv-estudos");
-      if (el) el.textContent = `${ESTUDOS.length} ${T("publicações", "publications")} · ${totalPaginas} ${T("páginas", "pages")}`;
-    };
-    contar();
-    Idioma.aoMudar(contar);
-  }
-
   /* ---------- Rotas ---------- */
 
   function rota() {
@@ -152,6 +139,5 @@
   addEventListener("hashchange", rota);
   // trocar o idioma: redesenha a página atual (mantém a rolagem)
   Idioma.aoMudar(() => { const y = scrollY; Estudos.localizar(); rota(); scrollTo(0, y); });
-  cartaoVisita();
   rota();
 })();
