@@ -64,7 +64,7 @@ const MENU = [
   { pagina: 'criativo', arquivo: 'criativo.html', nome: ['Criativo', 'Creative'], secoes: [
     ['mundos', 'Mundos', 'Worlds'], ['galeria', 'Galeria', 'Gallery'], ['sobre', 'Sobre', 'About'], ['contato', 'Contato', 'Contact'] ] },
   { pagina: 'estudos', arquivo: 'estudos.html', nome: ['Estudos', 'Studies'], secoes: [
-    ['sugestao', 'Sugestão de leitura', 'Suggested reading'], ['grafo', 'Mapa dos estudos', 'Map of the studies'], ['estudos', 'Todos os estudos', 'All studies'] ] },
+    ['sugestao', 'Sugestão de leitura', 'Suggested reading'], ['estudos', 'Todos os estudos', 'All studies'] ] },
 ];
 
 (() => {

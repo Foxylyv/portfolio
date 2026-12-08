@@ -1,8 +1,8 @@
-/* Estudos · início da página (topo, sugestão, mapa e arquivo) e rotas por hash (#/ e #/estudo/<id>).
-   Carregado depois de estudos-base.js, estudos-mapa.js e estudos-pagina.js. */
+/* Estudos · início da página (topo, sugestão e lista) e rotas por hash (#/ e #/estudo/<id>).
+   Carregado depois de estudos-base.js e estudos-pagina.js. */
 (() => {
   "use strict";
-  const { T, app, dica, trilha, cronologia, eixoNome, data, dataCurta, capa, pdfDe, unidade, selo,
+  const { T, app, trilha, cronologia, eixoNome, data, dataCurta, capa, pdfDe, unidade, selo,
           totalEmPdf, totalPaginas, totalPosts } = Estudos;
   let ordemLista = "trilha";
   let filtroEixo = null;
@@ -28,12 +28,6 @@
 
       ${blocoSugestao()}
 
-      <section id="grafo" class="bloco">
-        <div class="grafo-caixa">${Estudos.mapa.svg()}</div>
-        <div class="legenda-eixos">${Object.keys(EIXOS).map(k =>
-          `<span><i style="background:${EIXOS[k].cor}"></i>${eixoNome(k)}</span>`).join("")}</div>
-      </section>
-
       <section id="estudos" class="bloco">
         <div class="bloco-cabeca">
           <div class="controles">
@@ -50,7 +44,6 @@
         <div class="grade" id="grade"></div>
       </section>`;
 
-    Estudos.mapa.montar();
     montarLista();
   }
 
@@ -108,7 +101,6 @@
   /* ---------- Rotas ---------- */
 
   function rota() {
-    dica.classList.remove("visivel");
     const m = location.hash.match(/^#\/estudo\/([\w-]+)/);
     if (m) { Estudos.pagina.abrir(m[1]); scrollTo(0, 0); return; }
     inicio();

@@ -27,7 +27,7 @@ Todo o site tem versão em inglês (botão EN), incluindo os estudos.
 | `js/comum.js` | menu do topo e o sistema de idioma (`Idioma`), usados pelas quatro páginas |
 | `js/*-dados.js`, `js/*-obras.js` | **o conteúdo**: estudos, obras, tecnologias. Estudo ou obra nova = uma entrada nesses dados, sem mexer na lógica |
 | `js/*-ingles.js` | as traduções de cada página |
-| `js/estudos-base.js`, `estudos-mapa.js`, `estudos-pagina.js`, `estudos.js` | a página de Estudos: base comum, mapa da trilha, página de cada estudo, início e rotas |
+| `js/estudos-base.js`, `estudos-pagina.js`, `estudos.js` | a página de Estudos: base comum, página de cada estudo, início e rotas |
 | `js/artigos/`, `img/artigos/` | **gerados**: o texto de cada estudo para leitura no site, convertido do mesmo documento que vira o PDF |
 | `pdf/`, `img/estudos/`, `img/level/` | **gerados**: os PDFs dos estudos (português e inglês), as capas e as páginas de amostra |
 

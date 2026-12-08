@@ -1,4 +1,4 @@
-/* Estudos · base comum: o que o mapa (estudos-mapa.js), a página de cada estudo (estudos-pagina.js)
+/* Estudos · base comum: o que a página de cada estudo (estudos-pagina.js)
    e o início com as rotas (estudos.js) usam. Fica em window.Estudos.
    Idioma: textos via T("pt", "en"); dados dos estudos em inglês no estudos-ingles.js. */
 window.Estudos = (() => {
@@ -36,7 +36,6 @@ window.Estudos = (() => {
     T, comVersao, localizar,
     get porId() { return porId; },
     app: document.getElementById("app"),
-    dica: document.getElementById("dica"),
     trilha: TRILHA.flatMap(p => p.ids),
     cronologia: ESTUDOS.map(e => e.id),
     parteDe: Object.fromEntries(TRILHA.flatMap((p, i) => p.ids.map(id => [id, i]))),
