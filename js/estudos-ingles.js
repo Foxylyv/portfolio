@@ -165,12 +165,38 @@ const ESTUDOS_EN = {
     ],
     tags: ["management", "prompts", "organisation", "versioning", "small business"],
   },
+  linux: {
+    tipo: "Practical guide",
+    titulo: "Linux, the terminal and shortcuts", curto: "Linux, terminal and shortcuts",
+    linha: "A quick-reference guide, with the story of Linus Torvalds.",
+    resumo: "It opens with the story of the man who created Linux, told with dates and in his own words. Then it explains how the system is organised and gathers, in reference tables, the everyday commands (moving around, files, permissions, software, processes, pipes, network and disk), terminal and desktop shortcuts, the basics of nano, vim and Git, and the precautions that prevent damage.",
+    capitulos: [
+      ["00", "The story of Linus"],
+      ["01", "What Linux is"],
+      ["02", "Map of the folders"],
+      ["03", "The terminal"],
+      ["04", "Moving around"],
+      ["05", "Files and folders"],
+      ["06", "Reading and searching"],
+      ["07", "Permissions and sudo"],
+      ["08", "Installing software"],
+      ["09", "Processes and memory"],
+      ["10", "Pipes and redirection"],
+      ["11", "Network and disk"],
+      ["12", "Terminal shortcuts"],
+      ["13", "Desktop shortcuts"],
+      ["14", "nano and vim"],
+      ["15", "Git basics"],
+      ["16", "Tips and precautions"],
+    ],
+    tags: ["Linux", "terminal", "bash", "shortcuts", "Linus Torvalds"],
+  },
 };
 
-const EIXOS_EN = { ia: "Understanding and using AI", design: "Making games", mundos: "Building worlds" };
+const EIXOS_EN = { ia: "Understanding and using AI", design: "Making games", mundos: "Building worlds", base: "Technical basics" };
 
 // mesma ordem do TRILHA
-const TRILHA_EN = ["Understanding and using AI", "Making games", "Building worlds"];
+const TRILHA_EN = ["Understanding and using AI", "Making games", "Building worlds", "Technical basics"];
 
 // "de>para" → rótulo da ligação
 const CONEXOES_EN = {
@@ -182,6 +208,8 @@ const CONEXOES_EN = {
   "wyatt>engines": "AI, career and craft",
   "geometria>engines": "from Blender to the engine",
   "ninguem>gestao": "organisation and conventions before the tool",
+  "ninguem>linux": "what the machine really does",
+  "gestao>linux": "practical reference guides",
 };
 
 // textos fixos do estudos.html (data-tr)

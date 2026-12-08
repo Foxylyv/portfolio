@@ -5,6 +5,7 @@ const EIXOS = {
   ia:     { nome: "Entender e usar a IA", cor: "#8e9cf5" },
   design: { nome: "Fazer jogos",          cor: "#6fb7ae" },
   mundos: { nome: "Construir mundos",     cor: "#c9a66b" },
+  base:   { nome: "Base técnica",         cor: "#8fc970" },
 };
 
 const ESTUDOS = [
@@ -152,7 +153,7 @@ const ESTUDOS = [
     tags: ["Unity", "Unreal", "Godot", "MCP", "agentes"],
   },
   {
-    id: "gestao", sugestao: true, tipo: "Guia prático", eixo: "ia", criado: "2026-12-06", paginas: 21,
+    id: "gestao", tipo: "Guia prático", eixo: "ia", criado: "2026-12-06", paginas: 21,
     titulo: "Gestão do seu negócio com IA", curto: "Gestão do seu negócio com IA",
     linha: "Fundamentos, prompts, exemplos, organização e versionamento, para quem está começando.",
     resumo: "Um guia passo a passo para quem nunca usou inteligência artificial no trabalho. Começa por um quadro de fundamentos para imprimir, ensina a escrever um bom prompt com exemplos de antes e depois, traz oito modelos prontos para a gestão do dia a dia e mostra como organizar e versionar o que funciona, além dos erros que a ferramenta e quem usa podem cometer.",
@@ -169,6 +170,32 @@ const ESTUDOS = [
     ],
     tags: ["gestão", "prompts", "organização", "versionamento", "pequenos negócios"],
   },
+  {
+    id: "linux", sugestao: true, tipo: "Guia prático", eixo: "base", criado: "2026-12-08", paginas: 16,
+    titulo: "Linux, terminal e atalhos", curto: "Linux, terminal e atalhos",
+    linha: "Um guia de consulta rápida, com a história de Linus Torvalds.",
+    resumo: "Começa pela história de quem criou o Linux, contada com datas e com as palavras dele. Depois explica como o sistema se organiza e reúne, em tabelas para consulta, os comandos do dia a dia (navegar, arquivos, permissões, programas, processos, pipes, rede e disco), os atalhos do terminal e da área de trabalho, o básico do nano, do vim e do Git, e os cuidados que evitam estragos.",
+    capitulos: [
+      ["00", "A história do Linus"],
+      ["01", "O que é Linux"],
+      ["02", "Mapa das pastas"],
+      ["03", "O terminal"],
+      ["04", "Navegar"],
+      ["05", "Arquivos e pastas"],
+      ["06", "Ler e procurar"],
+      ["07", "Permissões e sudo"],
+      ["08", "Instalar programas"],
+      ["09", "Processos e memória"],
+      ["10", "Pipes e redirecionamento"],
+      ["11", "Rede e disco"],
+      ["12", "Atalhos do terminal"],
+      ["13", "Atalhos da área de trabalho"],
+      ["14", "nano e vim"],
+      ["15", "Git básico"],
+      ["16", "Dicas e cuidados"],
+    ],
+    tags: ["Linux", "terminal", "bash", "atalhos", "Linus Torvalds"],
+  },
 ];
 
 /* Ordem sugerida de leitura: entender a IA → usar bem → fazer jogos → construir mundos. */
@@ -176,12 +203,15 @@ const TRILHA = [
   { parte: "Entender e usar a IA", ids: ["ia", "arquitas", "engines", "ninguem", "gestao"] },
   { parte: "Fazer jogos",          ids: ["level", "wyatt"] },
   { parte: "Construir mundos",     ids: ["geometria", "cenarios"] },
+  { parte: "Base técnica",         ids: ["linux"] },
 ];
 
 /* Ligações de conteúdo entre estudos (de → para, e o porquê). */
 const CONEXOES = [
   ["ia", "ninguem", "a mesma livraria fictícia"],
   ["ninguem", "gestao", "organização e padrões antes da ferramenta"],
+  ["ninguem", "linux", "o que a máquina faz de verdade"],
+  ["gestao", "linux", "guias práticos para consulta"],
   ["ia", "arquitas", "como a máquina calcula"],
   ["arquitas", "engines", "continuação direta"],
   ["level", "wyatt", "game design na prática"],

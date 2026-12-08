@@ -154,7 +154,8 @@
   }
 
   function layoutDeitado(modo) {
-    const W = 1000, H = 540, p = {};
+    // altura: 3 faixas da trilha cabem em 540; cada faixa a mais acrescenta 165
+    const W = 1000, H = 540 + Math.max(0, TRILHA.length - 3) * 165, p = {};
     let fundo = "";
     if (modo === "cronologia") {
       cronologia.forEach((id, i) => {
@@ -168,7 +169,7 @@
       }).join("");
     } else if (modo === "trilha") {
       // serpentina: cada parte é uma faixa; as faixas pares voltam da direita para a esquerda
-      const linhas = [110, 275, 440];
+      const linhas = TRILHA.map((_, i) => 110 + i * 165);
       TRILHA.forEach((parte, li) => {
         const n = parte.ids.length, ida = li % 2 === 0;
         const passo = Math.min(215, 640 / Math.max(1, n - 1));
@@ -181,7 +182,7 @@
                   <text x="40" y="${linhas[li] - 40}" class="faixa-rot">${rotuloParte(li)}</text>`;
       });
     } else {
-      Object.assign(p, CONEXOES_POS);
+      Object.assign(p, posConexoes());
     }
     return { W, H, p, fundo };
   }
@@ -191,7 +192,14 @@
     ia: { x: 110, y: 170 }, arquitas: { x: 300, y: 80 }, ninguem: { x: 160, y: 400 },
     engines: { x: 450, y: 270 }, wyatt: { x: 570, y: 80 }, level: { x: 760, y: 110 },
     geometria: { x: 650, y: 340 }, cenarios: { x: 910, y: 110 },
+    gestao: { x: 340, y: 450 }, linux: { x: 540, y: 450 },
   };
+  // estudo novo sem posição desenhada: entra na fileira de baixo, da direita para a esquerda (nunca fica sem lugar)
+  function posConexoes() {
+    const p = { ...CONEXOES_POS };
+    ESTUDOS.filter(e => !p[e.id]).forEach((e, i) => { p[e.id] = { x: 910 - i * 170, y: 470 }; });
+    return p;
+  }
 
   function layoutVertical(modo) {
     const W = 400, p = {};
@@ -225,7 +233,7 @@
         }).join("");
     } else {
       // transposta do desenho deitado: o que era esquerda→direita vira cima→baixo
-      Object.entries(CONEXOES_POS).forEach(([id, q]) => {
+      Object.entries(posConexoes()).forEach(([id, q]) => {
         p[id] = { x: 70 + (q.y - 80) * (260 / 370), y: 60 + (q.x - 110) * 1.05 };
       });
       H = 60 + 800 * 1.05 + 100;
@@ -309,10 +317,13 @@
   }
 
   const LEGENDAS = {
-    trilha: () => T("Uma ordem sugerida, do mais básico ao mais aplicado: primeiro entender e usar a IA, depois fazer jogos, por fim construir mundos.",
-      "A suggested order, from the basics to the applied: first understand and use AI, then make games, and finally build worlds."),
-    cronologia: () => T("Na ordem em que foram escritos, de 30 de novembro a 5 de dezembro de 2026.",
-      "In the order they were written, from November 30 to December 5, 2026."),
+    trilha: () => T("Uma ordem sugerida, do mais básico ao mais aplicado: primeiro entender e usar a IA, depois fazer jogos, por fim construir mundos. A base técnica fica à mão para consultar quando precisar.",
+      "A suggested order, from the basics to the applied: first understand and use AI, then make games, and finally build worlds. The technical basics are there to look up whenever you need them."),
+    cronologia: () => {
+      const ini = ESTUDOS[0].criado, fim = ESTUDOS[ESTUDOS.length - 1].criado;
+      return T(`Na ordem em que foram escritos, de ${data(ini)} a ${data(fim)}.`,
+               `In the order they were written, from ${data(ini)} to ${data(fim)}.`);
+    },
     conexoes: () => T("Como um estudo puxa o outro: continuações, casos em comum e temas que se cruzam. Passe o mouse num estudo para ver as ligações dele.",
       "How one study leads to another: sequels, shared cases and overlapping themes. Hover over a study to see its links."),
   };
