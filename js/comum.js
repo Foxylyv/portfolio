@@ -59,12 +59,12 @@ const Idioma = (() => {
 const MENU = [
   // [id da seção, português, inglês]
   { pagina: 'portfolio', arquivo: 'index.html', nome: ['Portfólio', 'Portfolio'], secoes: [
-    ['certificados', 'Certificados', 'Certificates'], ['sobre', 'Sobre', 'About'], ['projetos', 'Projetos', 'Projects'],
-    ['habilidades', 'Habilidades', 'Skills'], ['contato', 'Contato', 'Contact'] ] },
+    ['sobre', 'Sobre', 'About'], ['projetos', 'Projetos', 'Projects'],
+    ['habilidades', 'Habilidades', 'Skills'], ['certificados', 'Certificados', 'Certificates'], ['contato', 'Contato', 'Contact'] ] },
   { pagina: 'criativo', arquivo: 'criativo.html', nome: ['Criativo', 'Creative'], secoes: [
     ['mundos', 'Mundos', 'Worlds'], ['galeria', 'Galeria', 'Gallery'], ['sobre', 'Sobre', 'About'], ['contato', 'Contato', 'Contact'] ] },
   { pagina: 'estudos', arquivo: 'estudos.html', nome: ['Estudos', 'Studies'], secoes: [
-    ['sugestao', 'Sugestão de leitura', 'Suggested reading'], ['grafo', 'Mapa dos estudos', 'Map of the studies'], ['estudos', 'Todos os estudos', 'All studies'], ['sobre', 'Sobre', 'About'] ] },
+    ['sugestao', 'Sugestão de leitura', 'Suggested reading'], ['grafo', 'Mapa dos estudos', 'Map of the studies'], ['estudos', 'Todos os estudos', 'All studies'] ] },
 ];
 
 (() => {

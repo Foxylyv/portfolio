@@ -19,23 +19,6 @@ section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px
 .hero-eu figcaption { margin-top: 10px; font: 500 .78rem var(--f-mono); color: var(--texto-3); }
 .hero-eu figcaption b { color: var(--texto-2); }
 
-/* ===== mundos (projetos de jogo) ===== */
-.mundo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding: 32px 0; border-top: 1px solid var(--linha); }
-.mundo:first-child { border-top: 0; padding-top: 0; }
-.mundo.dir { grid-template-columns: 1fr 1.2fr; }
-.mundo.dir .mundo-fotos { order: 2; }
-/* uma foto grande e duas menores, alinhadas numa grade */
-.mundo-fotos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; aspect-ratio: 16 / 10; }
-.mf { position: relative; overflow: hidden; border-radius: var(--raio-p); border: 1px solid var(--linha); background: var(--sup-2); cursor: zoom-in; }
-.mf0 { grid-row: 1 / 3; }
-.mf img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.mf:hover img { transform: scale(1.03); }
-.mundo h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; margin: 0; }
-.mundo .sub { color: var(--acento); font-weight: 500; margin: 4px 0 14px; }
-.mundo-txt > p:not(.sub):not(.ferr) { color: var(--texto-2); }
-.mundo .ferr { font: 500 .74rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); border-top: 1px solid var(--linha); padding-top: 12px; margin-bottom: 16px; }
-.mundo .ferr time { float: right; text-transform: none; letter-spacing: 0; }
-
 /* ===== galeria ===== */
 .galeria-topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 8px; }
 .galeria-topo .titulo-secao { margin-bottom: 0; }
@@ -80,7 +63,7 @@ section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px
 .sobre-arte { margin: 0; border-radius: var(--raio-p); overflow: hidden; background: #f1ebe2; border: 1px solid var(--linha); }
 .sobre-arte img { width: 100%; mix-blend-mode: multiply; }
 .sobre-txt h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; margin: 0 0 16px; }
-.sobre-txt p:not(.rotulo) { color: var(--texto-2); margin: 0 0 12px; }
+.sobre-txt p { color: var(--texto-2); margin: 0 0 12px; }
 .sobre-ferr h3 { font: 500 .75rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); margin: 0 0 12px; }
 .pocao { padding: 0; margin: 0; }
 .pocao li:last-child { color: var(--ouro); border-color: rgba(212, 176, 106, .4); }
@@ -90,8 +73,6 @@ section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px
 .contatos { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ===== aparecer ao rolar ===== */
-.mundo { opacity: 0; translate: 0 16px; transition: opacity .5s, translate .5s; }
-.mundo.visto { opacity: 1; translate: 0 0; }
 
 /* ===== lightbox ===== */
 .caixa { position: fixed; inset: 0; z-index: 100; background: rgba(8, 9, 12, .96);
@@ -116,8 +97,6 @@ section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 36px; min-height: 0; }
   .hero-eu { justify-self: start; width: min(100%, 360px); }
-  .mundo, .mundo.dir { grid-template-columns: 1fr; gap: 24px; }
-  .mundo.dir .mundo-fotos { order: 0; }
   .sobre-cartao { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
   .sobre-arte { width: 160px; }
   .caixa { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; overflow-y: auto; padding: 70px 14px 20px; }
@@ -134,5 +113,5 @@ section, .hero { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px
   .coracao { right: 8px; bottom: 8px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .obra, .mundo, .sobre-cartao { opacity: 1; translate: 0 0; }
+  .obra, .sobre-cartao { opacity: 1; translate: 0 0; }
 }

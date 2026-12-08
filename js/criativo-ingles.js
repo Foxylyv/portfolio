@@ -2,25 +2,21 @@
    criativo.html (data-tr="chave") e no criativo-obras.js; aqui só ficam as traduções. Arte nova sem tradução aparece em português. */
 
 const TEXTOS_EN = {
-  rotuloTopo: 'Creative · art and games',
   h1: 'Drawing, 3D modeling and game worlds.',
   frase: 'Artist and game developer. Here you\'ll find my drawings, my 3D models and the worlds I\'m creating.',
   papeis: '<li>Drawing</li><li>3D modeling</li><li>World building</li><li>Games</li>',
   verArtes: 'See the gallery',
   verMundos: 'Game projects',
   notaEu: '<b>ME</b> · self-portrait · Krita, 2026',
-  rot1: '01 · Worlds',
   tit1: 'Worlds I\'m building',
-  rot2: '02 · Gallery',
   tit2: 'Gallery',
   dica: 'Click any piece to see it full size. The ♥ keeps your favorites.',
-  sobre: `<p class="rotulo">03 · About</p>
+  sobre: `
       <h2>Who draws all this?</h2>
       <p>I'm Lívia. I love games that feel like a refuge, where you want to stay a little longer.</p>
       <p>I start almost everything on paper (or in Krita), move to Blender and finish inside Unity, until the drawing becomes a place you can walk around.</p>`,
   pocao: 'Tools',
   cafe: 'lots of coffee',
-  rot4: '04 · Contact',
   juntos: 'Shall we make something together?',
   rodape: '© 2026 Lívia Souza · handmade, with coffee and a little bit of magic ☾',
   curti: 'liked',

@@ -28,23 +28,18 @@
   }
 
   /* ---------- mundos ---------- */
-  const montarMundos = () => $('#listaMundos').innerHTML = MUNDOS.map((m, i) => {
+  // uma linha por mundo, no mesmo formato da lista de projetos do Portfólio (.lista-projetos, comum.css);
+  // a miniatura é a 1ª foto e abre o zoom com as outras
+  const montarMundos = () => $('#listaMundos').innerHTML = `<ol class="lista-projetos">${MUNDOS.map(m => {
     const [nome, sub, txt, ferr = m.ferramentas] = ingles && MUNDOS_EN[m.nome] ? MUNDOS_EN[m.nome] : [m.nome, m.sub, m.txt];
+    const capa = porId[m.fotos[0]];
     return `
-    <article class="mundo ${i % 2 ? 'dir' : ''}">
-      <div class="mundo-fotos">
-        ${m.fotos.map((f, j) => `<button class="mf mf${j}" data-abrir="${f}">
-          <img src="img/criativo/${porId[f].img}" alt="${titulo(porId[f])}" loading="lazy"></button>`).join('')}
-      </div>
-      <div class="mundo-txt">
-        <h3>${nome}</h3>
-        <p class="sub">${sub}</p>
-        <p>${txt}</p>
-        <p class="ferr">${ferr}${m.desde ? `<time datetime="${m.desde}">${ingles ? 'since' : 'desde'} ${quando(m.desde)}</time>` : ''}</p>
-        ${m.link ? `<a class="botao" href="${m.link}" target="_blank" rel="noopener">${ingles ? 'play now' : 'jogar agora'} ↗</a>` : ''}
-      </div>
-    </article>`;
-  }).join('');
+    <li class="projeto">
+      <button class="projeto-img" data-abrir="${capa.id}"><img src="img/criativo/${capa.img}" alt="${titulo(capa)}" loading="lazy"></button>
+      <div><h3>${nome}</h3><small>${sub} · ${ferr}${m.desde ? ` · ${ingles ? 'since' : 'desde'} ${quando(m.desde)}` : ''}</small><p>${txt}</p></div>
+      <div class="links">${m.link ? `<a href="${m.link}" target="_blank" rel="noopener">${ingles ? 'Play' : 'Jogar'} ↗</a>` : ''}</div>
+    </li>`;
+  }).join('')}</ol>`;
 
   /* ---------- galeria ---------- */
   let filtro = 'tudo';
@@ -93,7 +88,7 @@
   /* troca o idioma e redesenha o que vem dos dados */
   let jaMontou = false;
   // depois da 1ª montagem, o que é redesenhado já aparece (sem esperar a animação de rolar)
-  const mostrarTudo = () => document.querySelectorAll('.mundo, .obra').forEach(el => el.classList.add('visto'));
+  const mostrarTudo = () => document.querySelectorAll('.obra').forEach(el => el.classList.add('visto'));
   function aplicarIdioma() {
     montarMundos(); montarFiltros(); montarMural();
     if (jaMontou) mostrarTudo();
@@ -152,7 +147,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
   }), { threshold: .12 });
-  const vigiar = () => document.querySelectorAll('.mundo, .obra, .sobre-cartao').forEach(el => io.observe(el));
+  const vigiar = () => document.querySelectorAll('.obra, .sobre-cartao').forEach(el => io.observe(el));
   vigiar();
   new MutationObserver(vigiar).observe($('#mural'), { childList: true });
   new MutationObserver(vigiar).observe($('#listaMundos'), { childList: true });

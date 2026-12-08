@@ -2,16 +2,15 @@
    O português fica no index.html, marcado com data-tr="chave"; aqui só ficam as traduções. */
 Idioma.textos({
   titulo: 'Lívia Souza — Portfolio',
-  rotulo: 'Developer · Game dev · Creative',
-  oi: 'Hi, I\'m Lívia.<br><span class="grad">I make games, websites and systems.</span>',
-  crio: 'From a Krita sketch to live code: systems for real clients, websites that bring in leads and original games, designed for the people who use them.',
+  oi: 'Hi, I\'m Lívia.',
+  crio: 'I make <span class="grad">games, websites and systems</span>, from sketch to code.',
   legendaFoto: 'developer · game dev · artist',
   falarZap: 'Message me on WhatsApp',
   verProjetos: 'See my projects',
 
   sobreMim: 'About me',
-  sobre1: 'I\'m in the final stretch of my Computer Science degree, and what drives me is making things that make people feel good. My dream is to make games that feel like a refuge: that cozy corner someone comes back to after a hard day and feels welcome, with no rush and no pressure.',
-  sobre2: 'I also want to build systems that make sense in the real world: simple tools, designed for the people who will use them, that make everyday life lighter instead of more complicated.',
+  sobre1: 'I explore the intersection of technology, art and design. This space gathers my projects, experiments and studies on subjects that spark my curiosity, from the foundations of artificial intelligence and its applications to creative processes, design and building 3D worlds.',
+  sobre2: 'I believe that understanding how tools work is as important as knowing how to use them. That is why I look into concepts, learn methodologies and turn knowledge into practical applications, sharing the processes and what I learn along the way.',
   chips: '<span>Games</span><span>Websites</span><span>Systems</span><span>Art</span>',
   jornada: 'My journey',
   tl: '<div class="step"><i>CS</i><div><b>Degree</b><small>Computer Science (final stretch)</small></div></div>'
@@ -20,20 +19,17 @@ Idioma.textos({
 
   projetos: 'Projects',
   'xadrez-t': 'Island Chess',
-  'xadrez-s': 'Game • Browser • Personal project',
-  'xadrez-p': 'Full chess set in my illustration of the island on the whale: pieces I drew myself, an AI with 10 levels, endless matches and a tutorial with the Wizard Fox.',
-  'xadrez-tags': '<span>JavaScript</span><span>HTML</span><span>CSS</span><span>SVG</span><span>AI</span>',
-  'xadrez-l': '<a href="https://foxylyv.github.io/xadrez-da-ilha/" target="_blank" rel="noopener">Play online ↗</a><a href="https://github.com/Foxylyv/xadrez-da-ilha" target="_blank" rel="noopener">See the code ↗</a>',
+  'xadrez-s': 'Game • Browser',
+  'xadrez-p': 'Chess with pieces I drew myself, an AI with 10 levels and a tutorial.',
+  'xadrez-l': '<a href="https://foxylyv.github.io/xadrez-da-ilha/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/Foxylyv/xadrez-da-ilha" target="_blank" rel="noopener">Code ↗</a>',
   'elaine-t': 'Landing page — Elaine',
-  'elaine-s': 'Website • Real client • Simca Seguros',
-  'elaine-p': 'Lead-generation website for a health insurance consultant. The quote form writes the message and opens it straight in her WhatsApp.',
-  'elaine-tags': '<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span>',
-  'elaine-l': '<a href="https://foxylyv.github.io/landing-page-consultora/" target="_blank" rel="noopener">Open the website ↗</a><a href="https://github.com/Foxylyv/landing-page-consultora" target="_blank" rel="noopener">See the code ↗</a>',
+  'elaine-s': 'Website • Real client',
+  'elaine-p': 'Lead-generation site: the quote form opens straight in the consultant\'s WhatsApp.',
+  'elaine-l': '<a href="https://foxylyv.github.io/landing-page-consultora/" target="_blank" rel="noopener">Open ↗</a><a href="https://github.com/Foxylyv/landing-page-consultora" target="_blank" rel="noopener">Code ↗</a>',
   'aurora-t': 'Café Aurora — Inventory and Orders',
-  'aurora-s': 'Web system • Real client • 3 shops + factory',
-  'aurora-p': 'Inventory per shop, restock alerts, Excel export and an order board that connects the shops to the factory.',
-  'aurora-l': '<a href="https://foxylyv.github.io/sistema-estoque-encomendas/" target="_blank" rel="noopener">Open the demo ↗</a><a href="https://github.com/Foxylyv/sistema-estoque-encomendas" target="_blank" rel="noopener">See the code ↗</a>',
-
+  'aurora-s': 'Web system • Django + React • Real client',
+  'aurora-p': 'Inventory per shop, restock alerts and orders from the shops to the factory.',
+  'aurora-l': '<a href="https://foxylyv.github.io/sistema-estoque-encomendas/" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Foxylyv/sistema-estoque-encomendas" target="_blank" rel="noopener">Code ↗</a>',
 
   certificados2: 'Certificates',
   verCertificados: 'View certificates ▾',
@@ -45,7 +41,6 @@ Idioma.textos({
 
 /* alt e aria-label (traduzidos pelo texto em português, ver Idioma.atributos) */
 Idioma.atributos({
-  'Ferramentas': 'Tools',
   'Xadrez da Ilha — tela de jogo': 'Island Chess — game screen',
   'Landing page da Elaine': 'Elaine’s landing page',
   'Sistema de estoque Café Aurora': 'Café Aurora inventory system',

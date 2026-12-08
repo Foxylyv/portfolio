@@ -12,8 +12,8 @@ Estudos.mapa = (() => {
   const layout = () => estreito.matches ? layoutVertical() : layoutDeitado();
 
   function layoutDeitado() {
-    const W = 1000, ALTURA_FAIXA = 165, p = {};
-    const H = 540 + Math.max(0, TRILHA.length - 3) * ALTURA_FAIXA;   // 3 faixas cabem em 540
+    const W = 1000, ALTURA_FAIXA = 140, p = {};
+    const H = 110 + (TRILHA.length - 1) * ALTURA_FAIXA + 100;        // 1ª faixa em y=110; embaixo cabe o nome do último estudo
     let fundo = "";
     TRILHA.forEach((parte, li) => {
       // serpentina: as faixas pares voltam da direita para a esquerda
@@ -24,8 +24,8 @@ Estudos.mapa = (() => {
         const x = x0 + i * passo;
         p[id] = { x: ida ? x : W + 80 - x, y };
       });
-      fundo += `<rect x="20" y="${y - 62}" width="${W - 40}" height="124" rx="22" class="faixa"/>
-                <text x="40" y="${y - 40}" class="faixa-rot">${rotuloParte(li)}</text>`;
+      fundo += `<rect x="20" y="${y - 58}" width="${W - 40}" height="128" rx="22" class="faixa"/>
+                <text x="40" y="${y - 36}" class="faixa-rot">${rotuloParte(li)}</text>`;
     });
     return { W, H, p, fundo };
   }
@@ -145,9 +145,6 @@ Estudos.mapa = (() => {
   }
 
   function montar() {
-    app.querySelector("#grafo-legenda").textContent = T(
-      "Uma ordem sugerida, do mais básico ao mais aplicado: primeiro entender e usar a IA, depois fazer jogos, por fim construir mundos. A base técnica fica à mão para consultar quando precisar.",
-      "A suggested order, from the basics to the applied: first understand and use AI, then make games, and finally build worlds. The technical basics are there to look up whenever you need them.");
     app.querySelectorAll(".grafo .no").forEach(g => {
       const id = g.dataset.id;
       const abrir = () => { location.hash = `#/estudo/${id}`; };

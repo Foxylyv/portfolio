@@ -303,7 +303,7 @@ Idioma.textos({
             <li>Artificial intelligence</li>
             <li>Technology</li>
             <li>Innovation</li>`,
-  "rodape-est": "© 2026 Lívia Souza · Studies on games, AI and the craft of making.",
+  "rodape-est": "© 2026 Lívia Souza · Studies on computing, creativity and experimentation.",
   creditos: "Research and writing with the support of artificial intelligence · Public-domain engravings; credits inside each PDF.",
 });
 

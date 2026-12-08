@@ -2,7 +2,7 @@
    o id dele na TRILHA e, se quiser, ligações em CONEXOES. Imagens e PDF: ferramentas/atualizar.py. */
 
 const EIXOS = {
-  ia:     { nome: "Entender e usar a IA", cor: "#8e9cf5" },
+  ia:     { nome: "Entender e usar a IA", cor: "#8db4e0" },
   design: { nome: "Fazer jogos",          cor: "#6fb7ae" },
   mundos: { nome: "Construir mundos",     cor: "#c9a66b" },
   base:   { nome: "Base técnica",         cor: "#8fc970" },

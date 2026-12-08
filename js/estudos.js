@@ -1,4 +1,4 @@
-/* Estudos · início da página (topo, sugestão, mapa, arquivo, sobre) e rotas por hash (#/ e #/estudo/<id>).
+/* Estudos · início da página (topo, sugestão, mapa e arquivo) e rotas por hash (#/ e #/estudo/<id>).
    Carregado depois de estudos-base.js, estudos-mapa.js e estudos-pagina.js. */
 (() => {
   "use strict";
@@ -11,10 +11,9 @@
 
   function inicio() {
     app.innerHTML = `
-      <section class="heroi">
+      <section class="heroi centro">
         <div class="heroi-texto">
-          <p class="rotulo">${T("Estudos de caso", "Case studies")} · ${ESTUDOS.length} ${T("publicações", "publications")}</p>
-          <h1>${T('Jogos, IA e o<br><span class="grad">ofício de fazer.</span>', 'Games, AI and the<br><span class="grad">craft of making.</span>')}</h1>
+          <h1>${T("Computação, criatividade e experimentação.", "Computing, creativity and experimentation.")}</h1>
           <p class="lead">${T(`Estudos ilustrados que abrem a caixa das ferramentas: como a IA funciona por dentro,
           o que os bons designers ensinam e como um mundo 3D é construído, da matemática ao jogo.`,
           `Illustrated studies that open up the toolbox: how AI works inside, what good designers teach,
@@ -24,27 +23,12 @@
             <div><b>${totalPaginas}</b><span>${T("páginas", "pages")}</span></div>
             ${totalPosts ? `<div><b>${totalPosts}</b><span>${T("posts ilustrados", "illustrated posts")}</span></div>` : ""}
           </div>
-          <div class="acoes">
-            <a class="botao primario" href="#/estudo/${trilha[0]}">${T("Começar pela trilha", "Start the path")}</a>
-            <a class="botao" href="#/" data-ancora="grafo">${T("Ver o mapa", "See the map")}</a>
-          </div>
         </div>
-        <figure class="retrato">
-          <img src="img/livia.jpg" alt="Lívia Souza">
-          <figcaption><b>Lívia Souza</b><span>${T("game dev · artista · estudos", "game dev · artist · studies")}</span></figcaption>
-        </figure>
       </section>
 
       ${blocoSugestao()}
 
       <section id="grafo" class="bloco">
-        <div class="bloco-cabeca">
-          <div>
-            <p class="rotulo">${T("Mapa dos estudos", "Map of the studies")}</p>
-            <h2>${T("Como ler", "How to read")}</h2>
-            <p class="sub" id="grafo-legenda"></p>
-          </div>
-        </div>
         <div class="grafo-caixa">${Estudos.mapa.svg()}</div>
         <div class="legenda-eixos">${Object.keys(EIXOS).map(k =>
           `<span><i style="background:${EIXOS[k].cor}"></i>${eixoNome(k)}</span>`).join("")}</div>
@@ -52,10 +36,6 @@
 
       <section id="estudos" class="bloco">
         <div class="bloco-cabeca">
-          <div>
-            <p class="rotulo">${T("Arquivo", "Archive")}</p>
-            <h2>${T("Todos os estudos", "All studies")}</h2>
-          </div>
           <div class="controles">
             <div class="chips filtros-sobrios" id="chips">
               <button data-eixo="">${T("Todos", "All")}</button>
@@ -68,31 +48,6 @@
           </div>
         </div>
         <div class="grade" id="grade"></div>
-      </section>
-
-      <section id="sobre" class="bloco apresentacao">
-        <img class="apresentacao-foto" src="img/livia.jpg" alt="">
-        <div>
-          <p class="rotulo">${T("Sobre", "About")}</p>
-          <h2>${T("Oi, eu sou a Lívia.", "Hi, I'm Lívia.")}</h2>
-          ${T(`<p>Faço jogos e arte. Estes estudos nasceram da vontade de entender por dentro as ferramentas que uso:
-          como a inteligência artificial funciona de verdade, o que designers experientes ensinam e como um mundo
-          3D sai de um número e chega a uma engine.</p>
-          <p>Cada estudo é ilustrado, com um caso para acompanhar, capítulos, referências e créditos das imagens.
-          Dá para ler aqui no site ou baixar em PDF, na ordem em que foram escritos ou seguindo a trilha, do mais básico ao mais aplicado.</p>
-          <p>A pesquisa e o texto foram feitos com apoio de inteligência artificial, e isso vem dito na capa de cada estudo.</p>`,
-          `<p>I make games and art. These studies grew out of wanting to understand the tools I use from the inside:
-          how artificial intelligence really works, what experienced designers teach, and how a 3D world goes
-          from a number to an engine.</p>
-          <p>Each study is illustrated, with a case to follow, chapters, references and image credits. They were written in Portuguese
-          and translated into English; you can read them here on the site or download them as PDFs, in the order they were written or along the path, from the basics to the applied.</p>
-          <p>The research and writing were done with the support of artificial intelligence, and the cover of each study says so.</p>`)}
-          <div class="acoes">
-            <a class="botao" href="index.html">${T("Portfólio", "Portfolio")}</a>
-            <a class="botao" href="criativo.html">${T("Criativo", "Creative")}</a>
-            <a class="botao" href="https://github.com/Foxylyv" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
       </section>`;
 
     Estudos.mapa.montar();
