@@ -49,24 +49,16 @@ main { max-width: var(--larg); margin: 0 auto; padding: var(--barra-alt) 24px 0;
 .grafo .no-rotulo { fill: var(--texto); font: 500 12.5px var(--sans); text-anchor: middle; paint-order: stroke; stroke: var(--sup-1); stroke-width: 4px; }
 .grafo .no:hover .halo, .grafo .no:focus .halo, .grafo .no.aceso .halo { opacity: 0.25; }
 .grafo.focando .no:not(.aceso) { opacity: 0.3; }
-.grafo .aresta path { fill: none; stroke: var(--texto-3); stroke-width: 1.4; opacity: 0.7; transition: opacity 0.3s, stroke-width 0.3s; }
-.grafo .aresta text { fill: var(--texto-3); font: 10.5px var(--mono); text-anchor: middle; transition: 0.3s; paint-order: stroke; stroke: var(--sup-1); stroke-width: 4px; }
+.grafo .aresta path { fill: none; stroke: var(--texto-3); stroke-width: 1.4; stroke-dasharray: 4 5; opacity: 0.7; transition: opacity 0.3s, stroke-width 0.3s; }
 .grafo .arestas { opacity: 0; }
 .grafo .arestas.entra { opacity: 1; transition: opacity 0.6s 0.65s; }
-.grafo[data-modo="trilha"] .aresta path, .grafo[data-modo="cronologia"] .aresta path { stroke-dasharray: 4 5; }
 .grafo.focando .aresta:not(.acesa) { opacity: 0.12; }
 .grafo .aresta.acesa path { opacity: 1; stroke-width: 2.2; stroke: var(--acento); }
-.grafo .aresta text { opacity: 0; }
-.grafo .aresta.acesa text { fill: var(--texto); opacity: 1; }
 .grafo .faixa { fill: rgba(255, 255, 255, 0.015); stroke: var(--linha); }
 .grafo .faixa-rot { fill: var(--texto-3); font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
-.grafo .dia { fill: var(--texto-2); font: 500 12px var(--mono); text-anchor: middle; letter-spacing: 0.08em; }
-.grafo .eixo-tempo { stroke: var(--linha-forte); stroke-width: 1; }
-.grafo .marco { fill: var(--texto-3); }
-.grafo .dia-fundo { fill: var(--sup-2); stroke: var(--linha-forte); }
 .grafo[data-forma="vertical"] .no-rotulo { font-size: 14px; }
 .grafo[data-forma="vertical"] .faixa-rot { font-size: 12px; }
-.grafo .fundo-modo { animation: aparecer 0.6s 0.3s both; }
+.grafo .fundo { animation: aparecer 0.6s 0.3s both; }
 @keyframes aparecer { from { opacity: 0; } }
 .legenda-eixos { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px; color: var(--texto-2); font-size: 0.86rem; }
 .legenda-eixos i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }

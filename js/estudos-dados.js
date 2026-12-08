@@ -11,6 +11,7 @@ const EIXOS = {
 const ESTUDOS = [
   {
     id: "level", tipo: "Série de posts", eixo: "design", criado: "2026-11-30", paginas: 10, unidade: "posts",
+    imagens: "img/level/post",   // série de imagens (post1.jpg … post10.jpg, -en em inglês) no lugar de PDF
     titulo: "Level design e IA", curto: "Level design e IA",
     linha: "Dez posts com base em Designing Games, de Tynan Sylvester.",
     resumo: "A série que abriu tudo. Parte I trata do que a IA não decide por nós: ritmo, alvo possível, espaço que conta a história. Parte II mostra como a IA entra no fluxo de trabalho sem tirar o ofício de quem projeta.",
