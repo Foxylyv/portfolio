@@ -50,7 +50,7 @@ main { max-width: var(--larg); margin: 0 auto; padding: var(--barra-alt) 24px 0;
 .cartao-capa img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s; }
 .cartao:hover .cartao-capa img { transform: scale(1.02); }
 .cartao-num { position: absolute; top: 10px; left: 10px; font: 600 0.74rem var(--mono); padding: 2px 8px; border-radius: var(--raio-p);
-  background: rgba(10, 10, 10, 0.85); border: 1px solid var(--linha-forte); color: var(--texto); }
+  background: rgba(11, 20, 36, 0.85); border: 1px solid var(--linha-forte); color: var(--texto); }
 .cartao-corpo { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
 .cartao-corpo .meta { color: var(--texto-3); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .cartao-corpo .meta i, .sobretitulo i { width: 7px; height: 7px; border-radius: 50%; background: var(--cor); display: inline-block; flex: none; }
@@ -85,7 +85,7 @@ main { max-width: var(--larg); margin: 0 auto; padding: var(--barra-alt) 24px 0;
   background: var(--sup-2); border: 1.5px solid var(--c); color: var(--texto-2); transition: 0.15s; }
 .trilha-mini a:hover { color: var(--texto); }
 .trilha-mini li.lido a { background: var(--sup-3); color: var(--texto); }
-.trilha-mini li.aqui a { background: var(--c); color: #0a0a0a; }
+.trilha-mini li.aqui a { background: var(--c); color: var(--fundo); }
 
 .resumo { font-size: 1rem; color: var(--texto-2); line-height: 1.7; margin: 0 0 22px; }
 .posts-bloco, .conversa { margin-top: 48px; }
@@ -132,14 +132,11 @@ main { max-width: var(--larg); margin: 0 auto; padding: var(--barra-alt) 24px 0;
   .par { grid-template-columns: 1fr; }
 }
 
-/* ===== topo da página inicial: só o texto, centralizado, numa caixa com o mesmo fundo de grade da página (08/12: foto e botões saíram) ===== */
+/* ===== topo da página inicial: só o texto, centralizado, numa caixa lisa (08/12: foto, botões, grade e brilho saíram) ===== */
 .heroi.centro { grid-template-columns: 1fr; justify-items: center; text-align: center; position: relative; isolation: isolate;
   margin-top: 32px; padding: 88px 24px 72px; border: 1px solid var(--linha); border-radius: 16px; overflow: hidden;
-  background: radial-gradient(70% 90% at 50% 0%, var(--acento-fundo), transparent 70%), var(--sup-1);
+  background: var(--sup-1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 24px 48px rgba(0, 0, 0, .45); }
-.heroi.centro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--linha) 1px, transparent 1px) 0 0 / 32px 32px;
-  -webkit-mask-image: radial-gradient(60% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(60% 70% at 50% 40%, #000, transparent); }
 .heroi.centro h1 { margin: 0; }
 .heroi.centro .lead { margin-left: auto; margin-right: auto; }
 .heroi.centro .numeros { margin-left: auto; margin-right: auto; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); }

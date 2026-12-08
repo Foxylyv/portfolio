@@ -3,28 +3,31 @@
    rodapé, botões, rótulos de seção e a apresentação com foto.
    Cada página carrega este arquivo ANTES do seu próprio CSS.
 
-   Tema escuro e sóbrio (05/12/2026, pedido dela: "mais corporativo"; 08/12: preto com verde #16C47F no lugar do roxo, títulos todos nesse verde, texto corrido na cor de sempre):
-   - um fundo preto, superfícies em degraus e linhas finas;
+   Tema escuro e sóbrio (05/12/2026, pedido dela: "mais corporativo"; 08/12: paleta Tech Blue, títulos todos em azul claro, texto corrido na cor de sempre):
+   - um fundo azul-marinho bem escuro, superfícies em degraus e linhas finas;
    - UMA cor de destaque (--acento) no site inteiro;
    - o dourado (--ouro) é a pequena nuance criativa: só em um ou outro detalhe (selo de destaque, "muito café").
    ===================================================================== */
 :root {
+  /* paleta Tech Blue (08/12, escolhida por ela) */
   /* fundo e superfícies (do mais fundo ao mais alto) */
-  --fundo: #0a0a0a;
-  --sup-1: #121212;
-  --sup-2: #181818;
-  --sup-3: #212121;
+  --fundo: #0b1424;
+  --sup-1: #111e32;       /* fundo secundário */
+  --sup-2: #142239;       /* cards */
+  --sup-3: #18263a;
   /* linhas */
-  --linha: #262626;
-  --linha-forte: #353535;
+  --linha: #1c2c45;
+  --linha-forte: #263750; /* bordas */
   /* texto */
-  --texto: #ececec;
-  --texto-2: #a6a6a6;
-  --texto-3: #727272;
+  --texto: #e8eef8;
+  --texto-2: #a6b1c2;
+  --texto-3: #6f7d93;
   /* destaque único + nuance */
-  --acento: #16c47f;      /* também a cor de todos os títulos */
-  --acento-forte: #12a86c;
-  --acento-fundo: rgba(22, 196, 127, 0.12);
+  --acento: #3978f6;      /* azul principal: botões, links, marcas */
+  --acento-hover: #6193ff;
+  --acento-claro: #8cb2ff; /* todos os títulos */
+  --acento-forte: #244fa8;
+  --acento-fundo: rgba(57, 120, 246, 0.14);
   --ouro: #d4b06a;
 
   /* letras */
@@ -45,13 +48,10 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.65
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
-h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.02em; line-height: 1.15; color: var(--acento); }
-/* fundo de todas as páginas: grade fina que some para as bordas e um brilho verde no alto (o mesmo da caixa do topo dos Estudos) */
+h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.02em; line-height: 1.15; color: var(--acento-claro); }
+/* fundo de todas as páginas: um brilho azul discreto no alto (sem grade desde 08/12) */
 body { background: radial-gradient(70% 50% at 50% 0%, var(--acento-fundo), transparent 70%) no-repeat, var(--fundo); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--linha) 1px, transparent 1px) 0 0 / 32px 32px;
-  -webkit-mask-image: radial-gradient(90% 80% at 50% 30%, rgba(0, 0, 0, .7), transparent); mask-image: radial-gradient(90% 80% at 50% 30%, rgba(0, 0, 0, .7), transparent); }
-::selection { background: var(--acento); color: var(--fundo); }
+::selection { background: var(--acento); color: #fff; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* ===== barra do topo (igual nas 3 páginas; o menu é montado pelo js/comum.js) ===== */
@@ -59,7 +59,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: var(--barra-alt);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   padding: 0 max(20px, calc((100vw - var(--larg)) / 2));
-  background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(11, 20, 36, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--linha); font-family: var(--f-corpo); color: var(--texto);
 }
 .barra a { color: inherit; text-decoration: none; }
@@ -130,8 +130,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .botao { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--raio-p); font: 600 0.92rem var(--f-corpo);
   text-decoration: none; color: var(--texto); background: var(--sup-2); border: 1px solid var(--linha-forte); cursor: pointer; transition: .15s; }
 .botao:hover { border-color: var(--texto-3); background: var(--sup-3); }
-.botao.primario { color: #0a0a0a; background: var(--acento); border-color: var(--acento); }
-.botao.primario:hover { background: #3fd696; border-color: #3fd696; }
+.botao.primario { color: #fff; background: var(--acento); border-color: var(--acento); }
+.botao.primario:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
 
 /* ===== etiquetas (ferramentas, tecnologias, filtros) ===== */
 .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -160,7 +160,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
    título grande em duas linhas (a 2ª em destaque: .grad), texto, números, botões e a foto num quadro com legenda. */
 .heroi { display: grid; grid-template-columns: 1.3fr 0.8fr; gap: 56px; align-items: center; padding: 72px 0 56px; border-bottom: 1px solid var(--linha); }
 .heroi h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.08; }
-.grad { color: var(--acento); }
+.grad { color: var(--acento-claro); }
 .lead { color: var(--texto-2); font-size: 1.08rem; max-width: 36em; margin: 20px 0 0; }
 .numeros { display: flex; gap: 0; margin: 30px 0 6px; border: 1px solid var(--linha); border-radius: var(--raio); width: fit-content; background: var(--sup-1); }
 .numeros > div { padding: 14px 24px; border-left: 1px solid var(--linha); }
@@ -172,7 +172,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .retrato { position: relative; margin: 0; }
 .retrato img { border-radius: var(--raio); aspect-ratio: 4 / 4.6; object-fit: cover; object-position: 50% 20%; width: 100%; border: 1px solid var(--linha); }
 .retrato figcaption { position: absolute; left: 14px; bottom: 14px; padding: 10px 14px; border-radius: var(--raio-p);
-  background: rgba(10, 10, 10, 0.85); border: 1px solid var(--linha); }
+  background: rgba(11, 20, 36, 0.85); border: 1px solid var(--linha); }
 .retrato figcaption b { display: block; font-weight: 600; }
 .retrato figcaption span { color: var(--texto-2); font-size: 0.82rem; }
 @media (max-width: 960px) { .heroi { grid-template-columns: 1fr; } .retrato { max-width: 380px; } }
