@@ -1,2 +1,2 @@
 /* Gerado por ferramentas/atualizar_estudos.py: estudos com tradução completa. */
-window.ESTUDOS_TRADUZIDOS = ["arquitas", "cenarios", "engines", "geometria", "gestao", "ia", "linux", "ninguem", "wyatt"];
+window.ESTUDOS_TRADUZIDOS = ["analise", "arquitas", "cenarios", "engines", "estruturas", "geometria", "gestao", "grafos", "ia", "java", "linux", "ninguem", "wyatt"];

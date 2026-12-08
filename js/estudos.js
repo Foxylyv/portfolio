@@ -158,14 +158,22 @@
     const W = 1000, H = 540 + Math.max(0, TRILHA.length - 3) * 165, p = {};
     let fundo = "";
     if (modo === "cronologia") {
-      cronologia.forEach((id, i) => {
-        p[id] = { x: 70 + i * (860 / (cronologia.length - 1)), y: i % 2 ? 325 : 185 };
+      // estudos em zigue-zague (2 alturas; 3 quando são muitos, para os nomes não encostarem)
+      // e um vão entre um dia e outro, para cada dia ter a sua faixa sem invadir a vizinha
+      const ds = dias(), n = cronologia.length, fileiras = n > 10 ? 3 : 2;
+      const vao = 45, passo = (860 - vao * (ds.length - 1)) / Math.max(1, n - 1);
+      const alto = 140 * (fileiras - 1), y0 = Math.round((H - alto) / 2) - 30;
+      let x = 70, i = 0;
+      ds.forEach((dia, di) => {
+        if (di) x += vao;
+        dia.ids.forEach(id => { p[id] = { x, y: y0 + (i % fileiras) * 140 }; x += passo; i++; });
       });
-      fundo = `<line x1="40" x2="${W - 40}" y1="255" y2="255" class="eixo-tempo"/>` + dias().map(dia => {
+      const yEixo = y0 + alto + 125;
+      fundo = `<line x1="40" x2="${W - 40}" y1="${yEixo}" y2="${yEixo}" class="eixo-tempo"/>` + ds.map(dia => {
         const xs = dia.ids.map(id => p[id].x);
-        const x0 = Math.min(...xs) - 48, x1 = Math.max(...xs) + 48;
-        return `<rect x="${x0}" y="100" width="${x1 - x0}" height="300" rx="22" class="faixa"/>
-                <text x="${(x0 + x1) / 2}" y="435" class="dia">${dataCurta(dia.d)}</text>`;
+        const x0 = Math.min(...xs) - 50, x1 = Math.max(...xs) + 50;
+        return `<rect x="${x0}" y="${y0 - 70}" width="${x1 - x0}" height="${alto + 175}" rx="22" class="faixa"/>
+                <text x="${(x0 + x1) / 2}" y="${yEixo + 32}" class="dia">${dataCurta(dia.d)}</text>`;
       }).join("");
     } else if (modo === "trilha") {
       // serpentina: cada parte é uma faixa; as faixas pares voltam da direita para a esquerda
@@ -193,6 +201,7 @@
     engines: { x: 450, y: 270 }, wyatt: { x: 570, y: 80 }, level: { x: 760, y: 110 },
     geometria: { x: 650, y: 340 }, cenarios: { x: 910, y: 110 },
     gestao: { x: 340, y: 450 }, linux: { x: 540, y: 450 },
+    estruturas: { x: 760, y: 610 }, analise: { x: 480, y: 620 }, grafos: { x: 200, y: 600 }, java: { x: 920, y: 450 },
   };
   // estudo novo sem posição desenhada: entra na fileira de baixo, da direita para a esquerda (nunca fica sem lugar)
   function posConexoes() {
@@ -233,10 +242,17 @@
         }).join("");
     } else {
       // transposta do desenho deitado: o que era esquerda→direita vira cima→baixo
-      Object.entries(posConexoes()).forEach(([id, q]) => {
+      // a faixa de cima (y até 470) vira a coluna; o que fica abaixo dela no desenho deitado
+      // não cabe na largura do celular e desce para fileiras em zigue-zague no fim (da direita do desenho para a esquerda)
+      const pos = Object.entries(posConexoes());
+      pos.filter(([, q]) => q.y <= 470).forEach(([id, q]) => {
         p[id] = { x: 70 + (q.y - 80) * (260 / 370), y: 60 + (q.x - 110) * 1.05 };
       });
       H = 60 + 800 * 1.05 + 100;
+      pos.filter(([, q]) => q.y > 470).sort((a, b) => b[1].x - a[1].x).forEach(([id], k) => {
+        p[id] = { x: COL[k % 2], y: H + 70 + k * 140 };
+      });
+      H = Math.max(H, ...Object.values(p).map(q => q.y + 110));
     }
     return { W, H, p, fundo };
   }
