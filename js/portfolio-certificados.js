@@ -8,9 +8,11 @@ const AREAS_CERTIFICADOS = [
   ['web', 'Web e back-end', 'Web and back-end'],
   ['dados', 'Dados e IA', 'Data and AI'],
   ['infra', 'Infraestrutura', 'Infrastructure'],
+  ['gestao', 'Gestão e metodologias ágeis', 'Management and agile'],
   ['design', 'Design e idiomas', 'Design and languages'],
 ];
 const CERTIFICADOS = [
+  { id: 'ibm-agile', titulo: ['Agile Explorer', 'Agile Explorer'], emissor: 'IBM SkillsBuild', data: '2026-12', area: 'gestao' },
   { id: 'bradesco-design', titulo: ['Fundamentos do Design Gráfico', 'Graphic Design Fundamentals'], emissor: 'Fundação Bradesco', data: '2026-04', area: 'design' },
   { id: 'santander-ingles', titulo: ['Business English, Part 1', 'Business English, Part 1'], emissor: 'Santander Open Academy', data: '2026-04', area: 'design' },
   { id: 'estacio-informacoes', titulo: ['Gerência, Organização e Recuperação das Informações', 'Information Management, Organization and Retrieval'], emissor: 'Universidade Estácio de Sá', data: '2025-12', area: 'dados' },
