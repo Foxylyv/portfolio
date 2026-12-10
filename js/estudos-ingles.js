@@ -261,12 +261,20 @@ const ESTUDOS_EN = {
     ],
     tags: ["Java", "object orientation", "inheritance", "polymorphism", "collections"],
   },
+  agile: {
+    tipo: "Reference sheet", unidade: "page",
+    titulo: "Agile: the key points", curto: "Agile on one page",
+    linha: "The essentials of Agile on one sheet to print and keep at hand.",
+    resumo: "Study notes from the Agile Explorer course (IBM SkillsBuild) gathered on one page: the three principles, the four values of the Agile Manifesto, the pillars of transparency, inspection and adaptation, the five basic practices, Kanban, three-layer teams, the four phases of an agile programme and leading with empathy. The sheet itself is in Portuguese.",
+    capitulos: [],
+    tags: ["Agile", "Kanban", "Agile Manifesto", "leadership", "IBM SkillsBuild"],
+  },
 };
 
-const EIXOS_EN = { ia: "Understanding and using AI", design: "Making games", mundos: "Building worlds", base: "Technical basics" };
+const EIXOS_EN = { ia: "Understanding and using AI", design: "Making games", mundos: "Building worlds", base: "Technical basics", gestao: "Management and agile methods" };
 
 // mesma ordem do TRILHA
-const TRILHA_EN = ["Understanding and using AI", "Making games", "Building worlds", "Technical basics"];
+const TRILHA_EN = ["Understanding and using AI", "Making games", "Building worlds", "Technical basics", "Management and agile methods"];
 
 // "de>para" → rótulo da ligação
 const CONEXOES_EN = {
@@ -284,6 +292,7 @@ const CONEXOES_EN = {
   "estruturas>analise": "a series of three summaries",
   "analise>grafos": "a series of three summaries",
   "estruturas>java": "collections are ready-made structures",
+  "gestao>agile": "organising work in small parts",
 };
 
 // textos fixos do estudos.html (data-tr)

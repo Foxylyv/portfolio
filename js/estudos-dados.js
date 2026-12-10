@@ -6,6 +6,7 @@ const EIXOS = {
   design: { nome: "Fazer jogos",          cor: "#6fb7ae" },
   mundos: { nome: "Construir mundos",     cor: "#c9a66b" },
   base:   { nome: "Base técnica",         cor: "#8fc970" },
+  gestao: { nome: "Gestão e metodologias ágeis", cor: "#c79ad6" },
 };
 
 const ESTUDOS = [
@@ -267,20 +268,30 @@ const ESTUDOS = [
     ],
     tags: ["Java", "orientação a objetos", "herança", "polimorfismo", "coleções"],
   },
+  {
+    id: "agile", tipo: "Folha de consulta", eixo: "gestao", criado: "2026-12-09", paginas: 1, unidade: "página",
+    titulo: "Agile: os pontos importantes", curto: "Agile em uma página",
+    linha: "O essencial do Agile numa folha para imprimir e consultar.",
+    resumo: "Notas de estudo do curso Agile Explorer (IBM SkillsBuild) reunidas numa página: os três princípios, os quatro valores do Manifesto Ágil, os pilares transparência, inspeção e adaptação, as cinco práticas básicas, Kanban, equipes em três camadas, as quatro fases de um programa ágil e liderança com empatia.",
+    capitulos: [],
+    tags: ["Agile", "Kanban", "Manifesto Ágil", "liderança", "IBM SkillsBuild"],
+  },
 ];
 
-/* Ordem sugerida de leitura: entender a IA → usar bem → fazer jogos → construir mundos. */
+/* Ordem sugerida de leitura: entender a IA → usar bem → fazer jogos → construir mundos → base técnica → gestão. */
 const TRILHA = [
   { parte: "Entender e usar a IA", ids: ["ia", "arquitas", "engines", "ninguem", "gestao"] },
   { parte: "Fazer jogos",          ids: ["level", "wyatt"] },
   { parte: "Construir mundos",     ids: ["geometria", "cenarios"] },
   { parte: "Base técnica",         ids: ["linux", "estruturas", "analise", "grafos", "java"] },
+  { parte: "Gestão e metodologias ágeis", ids: ["agile"] },
 ];
 
 /* Ligações de conteúdo entre estudos (de → para, e o porquê). */
 const CONEXOES = [
   ["ia", "ninguem", "a mesma livraria fictícia"],
   ["ninguem", "gestao", "organização e padrões antes da ferramenta"],
+  ["gestao", "agile", "organizar o trabalho em partes pequenas"],
   ["ninguem", "linux", "o que a máquina faz de verdade"],
   ["gestao", "linux", "guias práticos para consulta"],
   ["linux", "estruturas", "a base por baixo de tudo"],
