@@ -2,6 +2,7 @@
    Cada item: id (imagens img/certificados/<id>.jpg e <id>-g.jpg, geradas por
    ferramentas/preparar_certificados.py), título [português, inglês], quem emitiu e quando (AAAA-MM).
    area: uma das AREAS abaixo (agrupa o menu do botão "Ver certificados").
+   destaque: true = a faixa começa com ele no centro da tela (o primeiro marcado; sem nenhum, o mais novo).
    A faixa e o menu mostram na ordem desta lista: do mais novo para o mais antigo. */
 const AREAS_CERTIFICADOS = [
   ['prog', 'Programação', 'Programming'],
@@ -12,7 +13,7 @@ const AREAS_CERTIFICADOS = [
   ['design', 'Design e idiomas', 'Design and languages'],
 ];
 const CERTIFICADOS = [
-  { id: 'ibm-agile', titulo: ['Agile Explorer', 'Agile Explorer'], emissor: 'IBM SkillsBuild', data: '2026-12', area: 'gestao' },
+  { id: 'ibm-agile', titulo: ['Agile Explorer', 'Agile Explorer'], emissor: 'IBM SkillsBuild', data: '2026-12', area: 'gestao', destaque: true },
   { id: 'bradesco-design', titulo: ['Fundamentos do Design Gráfico', 'Graphic Design Fundamentals'], emissor: 'Fundação Bradesco', data: '2026-04', area: 'design' },
   { id: 'santander-ingles', titulo: ['Business English, Part 1', 'Business English, Part 1'], emissor: 'Santander Open Academy', data: '2026-04', area: 'design' },
   { id: 'estacio-informacoes', titulo: ['Gerência, Organização e Recuperação das Informações', 'Information Management, Organization and Retrieval'], emissor: 'Universidade Estácio de Sá', data: '2025-12', area: 'dados' },

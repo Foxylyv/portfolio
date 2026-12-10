@@ -6,7 +6,7 @@
 
 /* Certificados (lista em js/portfolio-certificados.js): cada um num porta-retrato de madeira.
    A faixa leva a lista duas vezes e anda metade do próprio comprimento, então a volta não tem emenda;
-   a segunda cópia é só visual (aria-hidden, fora do Tab). Só começa a andar quando aparece na tela; para só com foco de teclado (Tab).
+   a segunda cópia é só visual (aria-hidden, fora do Tab). Para ao passar o mouse ou focar.
    Clicar (ou Enter) abre o certificado grande no zoom comum (js/comum.js), também emoldurado,
    com setas para passar pelos outros (data-zoom-grupo). */
 (() => {
@@ -23,15 +23,23 @@
   };
   function montar() {
     trilho.innerHTML = CERTIFICADOS.map(c => item(c, false)).join('') + CERTIFICADOS.map(c => item(c, true)).join('');
-    trilho.style.setProperty('--duracao', `${CERTIFICADOS.length * 6}s`);
+    const duracao = CERTIFICADOS.length * 6;
+    trilho.style.setProperty('--duracao', `${duracao}s`);
+    centralizarDestaque(duracao);
+  }
+  /* Sem mudar a ordem (o zoom passa pelos quadros na ordem da página): a animação começa adiantada,
+     com o certificado em destaque (campo destaque; sem nenhum, o mais novo) no centro da faixa.
+     Usa o quadro dele na 2ª cópia, que tem a 1ª cópia à esquerda: a faixa já começa cheia. */
+  function centralizarDestaque(duracao) {
+    const i = Math.max(0, CERTIFICADOS.findIndex(c => c.destaque));
+    const alvo = trilho.children[CERTIFICADOS.length + i];
+    const volta = trilho.scrollWidth / 2;                          // o quanto a animação anda (-50%)
+    const centro = alvo.offsetLeft + alvo.offsetWidth / 2 - trilho.parentElement.clientWidth / 2;
+    const fase = Math.min(Math.max(centro / volta, 0), 1);
+    trilho.style.animationDelay = `${-fase * duracao}s`;
   }
   montar();
   Idioma.aoMudar(montar);
-  // começa a andar só quando a faixa aparece (CSS .cert-faixa.anda), para o mais novo ser o primeiro que se vê
-  const faixa = trilho.parentElement;
-  new IntersectionObserver((e, obs) => {
-    if (e.some(x => x.isIntersecting)) { faixa.classList.add('anda'); obs.disconnect(); }
-  }, { threshold: .3 }).observe(faixa);
 })();
 
 /* Menu do botão "Ver certificados": os certificados agrupados por área (AREAS_CERTIFICADOS, em
