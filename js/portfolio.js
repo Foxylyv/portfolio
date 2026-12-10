@@ -6,7 +6,7 @@
 
 /* Certificados (lista em js/portfolio-certificados.js): cada um num porta-retrato de madeira.
    A faixa leva a lista duas vezes e anda metade do próprio comprimento, então a volta não tem emenda;
-   a segunda cópia é só visual (aria-hidden, fora do Tab). Para ao passar o mouse ou focar.
+   a segunda cópia é só visual (aria-hidden, fora do Tab). Só começa a andar quando aparece na tela; para só com foco de teclado (Tab).
    Clicar (ou Enter) abre o certificado grande no zoom comum (js/comum.js), também emoldurado,
    com setas para passar pelos outros (data-zoom-grupo). */
 (() => {
@@ -27,6 +27,11 @@
   }
   montar();
   Idioma.aoMudar(montar);
+  // começa a andar só quando a faixa aparece (CSS .cert-faixa.anda), para o mais novo ser o primeiro que se vê
+  const faixa = trilho.parentElement;
+  new IntersectionObserver((e, obs) => {
+    if (e.some(x => x.isIntersecting)) { faixa.classList.add('anda'); obs.disconnect(); }
+  }, { threshold: .3 }).observe(faixa);
 })();
 
 /* Menu do botão "Ver certificados": os certificados agrupados por área (AREAS_CERTIFICADOS, em

@@ -70,11 +70,15 @@ section { max-width: var(--larg); margin: 0 auto; padding: 80px 24px 32px; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .cert-trilho { display: flex; width: max-content;   /* espaço como margem de cada quadro: as 2 cópias ficam iguais e -50% fecha a volta */
-  animation: cert-anda var(--duracao, 90s) linear infinite; }
+  --inicio: 7vw;   /* o 1º quadro começa fora do esmaecido da borda (máscara de 6%), inteiro à vista */
+  animation: cert-anda var(--duracao, 90s) linear infinite paused; }
+/* só anda depois que a faixa aparece na tela (js/portfolio.js põe .anda): quem rola até aqui vê a lista desde o 1º, o mais novo */
+.cert-faixa.anda .cert-trilho { animation-play-state: running; }
 /* não para com o mouse (pedido dela: para ler, o botão "Ver certificados" abre o zoom com setas);
    só para com foco de TECLADO (Tab), senão o quadro focado foge da tela */
-.cert-faixa:has(:focus-visible) .cert-trilho { animation-play-state: paused; }
-@keyframes cert-anda { to { transform: translateX(-50%); } }
+.cert-faixa.anda:has(:focus-visible) .cert-trilho { animation-play-state: paused; }
+/* início e fim deslocados pelo mesmo --inicio: a volta continua sem emenda (anda exatamente uma cópia) */
+@keyframes cert-anda { from { transform: translateX(var(--inicio)); } to { transform: translateX(calc(var(--inicio) - 50%)); } }
 
 .cert { margin: 0 32px 0 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; outline: none; cursor: zoom-in; }
 .cert figcaption { max-width: 190px; text-align: center; line-height: 1.35; }
