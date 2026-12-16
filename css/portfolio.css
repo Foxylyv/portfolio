@@ -1,0 +1,22 @@
+/* portfolio.css · página Portfólio (projetos, sobre, contato, habilidades). Cores, letras, topo, menu e grade em comum.css.
+   A entrada dividida do site é o index.html (css/inicio.css). */
+
+/* ===== conteúdo ===== */
+main { max-width: var(--larg); margin: 0 auto; padding: 0 24px; }
+main section { padding-top: 112px; }
+main > section:first-child { padding-top: 72px; }
+#projetos .titulo-secao { margin-bottom: 36px; }
+/* miniaturas de site: retrato do alto da página */
+#projetos .obra-img { aspect-ratio: 4 / 3; }
+.legenda .links-legenda { margin-top: 8px; letter-spacing: .12em; }
+
+/* sobre: duas colunas de texto */
+.colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
+.colunas > div > section + section, .colunas section + section { padding-top: 56px; }
+.texto p { margin: 0 0 1.1em; color: var(--texto-2); max-width: 36em; }
+.lista-simples { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--texto-2); }
+@media (max-width: 800px) {
+  .colunas { grid-template-columns: 1fr; }
+  #habilidades { padding-top: 56px; }
+  main section { padding-top: 80px; }
+}

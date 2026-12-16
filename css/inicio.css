@@ -1,0 +1,25 @@
+/* inicio.css · a entrada do site (index.html): tela dividida, como a da referência. Cores, letras e menu em comum.css.
+   O conteúdo do Portfólio fica em portfolio.html. */
+/* esquerda: frase, menu e logo embaixo a assinatura, no meio da altura; contatos embaixo (16/12: nome debaixo do menu, pedido dela); direita: uma arte ocupando a metade da tela.
+   A arte é só o <img> do index.html: trocar a imagem = trocar o src. */
+.entrada { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; }
+.entrada-lado { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 56px 32px 40px; text-align: center; }
+.entrada-nome { margin-top: 18px; }
+.entrada-nome img { width: clamp(220px, 28vw, 380px); height: auto; }
+.entrada-meio { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.entrada-frase { margin: 0; font-size: 12px; color: var(--texto-3); }
+.entrada .barra-paginas { justify-content: center; }
+.entrada .barra-paginas a, .entrada .barra-paginas button { font-size: 14px; font-weight: 500; letter-spacing: .18em; color: var(--texto-2); }
+.entrada .barra-paginas a:hover, .entrada .barra-paginas button:hover { color: var(--texto); }
+/* o desenho inteiro, no formato original dele (16:9), no meio da metade direita, com o fundo preto em volta
+   (16/12, pedido dela: quadrado e 4:3 deixavam branco demais). */
+.entrada-arte { margin: 0; display: grid; place-items: center; padding: 48px; }
+.entrada-arte img { width: 100%; height: auto; max-height: calc(100vh - 96px); object-fit: contain; }
+
+@media (max-width: 800px) {
+  .entrada { grid-template-columns: 1fr; min-height: 0; }
+  .entrada-lado { gap: 28px; padding: 40px 20px 32px; }
+  .entrada-arte { padding: 0 20px 20px; }
+  .entrada-arte img { width: 100%; }
+}
+

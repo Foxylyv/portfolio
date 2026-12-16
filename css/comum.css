@@ -1,0 +1,133 @@
+/* =====================================================================
+   comum.css · o sistema visual das 4 páginas: cores, letras, topo, rodapé,
+   botões (viraram links de texto), filtros, grade de imagens com legenda e o zoom.
+   Cada página carrega este arquivo ANTES do seu próprio CSS.
+
+   Minimalista e escuro (16/12/2026, pedido dela: "mais minimalista", referência lisahanawalt.com, fundo escuro):
+   - fundo quase preto neutro, sem brilho, sem caixas, sem cartões, sem etiquetas;
+   - a cor vem só das artes e da assinatura dela (img/assinatura.png, ferramentas/preparar_assinatura.py);
+   - letra Jost (parecida com a Futura da referência): menus e títulos em maiúsculas pequenas e espaçadas;
+   - trabalhos em grade de imagens com legenda curta embaixo (.grade-obras).
+   Versão anterior (Tech Blue com caixas e cartões): tag git antes-minimalista.
+   ===================================================================== */
+:root {
+  --fundo: #111111;
+  --sup-1: #181818;       /* raras superfícies (índice do artigo, zoom) */
+  --sup-2: #1f1f1f;       /* fundo de imagem ainda carregando */
+  --linha: #262626;
+  --linha-forte: #3a3a3a;
+  --texto: #e8e6e3;
+  --texto-2: #a19f9b;
+  --texto-3: #6e6c69;
+  --acento: #e2def6;      /* o lilás da assinatura: só em foco, item ativo e realces mínimos */
+  --acento-claro: var(--texto);
+
+  --f-titulo: "Jost", system-ui, sans-serif;
+  --f-corpo: "Jost", system-ui, sans-serif;
+  --f-mono: "Jost", system-ui, sans-serif;   /* sem letra de código: os detalhes pequenos usam .miudo */
+
+  --larg: 1200px;
+  --raio-p: 2px;
+}
+
+* { box-sizing: border-box; }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 300 17px/1.7 var(--f-corpo); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 400; line-height: 1.2; color: var(--texto); margin: 0; }
+strong, b { font-weight: 500; }
+::selection { background: var(--acento); color: var(--fundo); }
+:focus-visible { outline: 1px solid var(--acento); outline-offset: 3px; }
+
+/* texto pequeno em maiúsculas espaçadas: menus, legendas, rótulos, metadados */
+.miudo, .barra-paginas a, .barra-paginas button, .titulo-secao, .filtros-sobrios button, .botao, .legenda {
+  font-family: var(--f-corpo); text-transform: uppercase; letter-spacing: .14em; }
+
+/* ===== topo (igual nas páginas internas; a entrada do Portfólio tem o seu, em portfolio.css) ===== */
+.barra { max-width: var(--larg); margin: 0 auto; padding: 48px 24px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.barra-marca img { width: clamp(180px, 22vw, 260px); height: auto; }
+/* menu: montado pelo js/comum.js em toda .barra-paginas (as 3 páginas + o botão EN/PT) */
+.barra-paginas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+.barra-paginas a, .barra-paginas button { font-size: 12.5px; font-weight: 400; color: var(--texto-3); text-decoration: none; transition: color .15s; }
+.barra-paginas a:hover, .barra-paginas button:hover, .barra-paginas a[aria-current="page"] { color: var(--texto); }
+@media (max-width: 640px) {
+  .barra { padding: 32px 20px 12px; flex-direction: column; }
+  .barra-paginas { justify-content: center; gap: 6px 22px; }
+}
+
+/* ===== títulos de seção: pequenos, maiúsculos, finos (como "ABOUT" da referência) ===== */
+.titulo-secao { font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 300; letter-spacing: .1em; margin: 0 0 24px; }
+
+/* ===== "botões": link de texto sublinhado, sem caixa ===== */
+.botoes, .acoes { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; }
+.botao { display: inline-block; font-size: 12.5px; font-weight: 400; color: var(--texto); text-decoration: none;
+  padding-bottom: 3px; border-bottom: 1px solid var(--linha-forte); transition: border-color .15s, color .15s; }
+.botao:hover { border-color: var(--texto); }
+.botao.primario { border-color: var(--texto-2); }
+
+/* links dentro de texto corrido */
+.texto a, .links-texto a { color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--linha-forte); transition: border-color .15s; }
+.texto a:hover, .links-texto a:hover { border-color: var(--texto); }
+
+/* ===== filtros (galeria, estudos): palavras soltas; a escolhida fica clara e sublinhada ===== */
+.filtros-sobrios { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.filtros-sobrios button { font-size: 12px; color: var(--texto-3); padding: 2px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+.filtros-sobrios button:hover { color: var(--texto); }
+.filtros-sobrios button.on, .filtros-sobrios button.ativo { color: var(--texto); border-color: var(--texto-2); }
+
+/* ===== grade de trabalhos: imagem grande + legenda curta embaixo (Portfólio, Criativo, Estudos) ===== */
+.grade-obras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 36px; list-style: none; margin: 0; padding: 0; }
+.grade-obras > * { margin: 0; min-width: 0; }
+.obra-img { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--sup-2); cursor: pointer; }
+.obra-img img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+.obra-img:hover img, .obra-img:focus-visible img { opacity: .82; }
+.legenda { display: block; margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--texto-2); line-height: 1.5; }
+.legenda b { display: block; font-weight: 400; color: var(--texto-2); }
+.legenda small { display: block; margin-top: 3px; font-size: 11px; color: var(--texto-3); letter-spacing: .1em; }
+.legenda a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--linha-forte); }
+.legenda a:hover { color: var(--texto); border-color: var(--texto); }
+@media (max-width: 900px) { .grade-obras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; } }
+@media (max-width: 420px) { .grade-obras { gap: 30px 14px; } .legenda { font-size: 11px; letter-spacing: .1em; } }
+
+/* ===== rodapé comum: só os ícones de contato e o © ===== */
+.rodape-comum { max-width: var(--larg); margin: 120px auto 0; padding: 0 24px 48px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 12px; color: var(--texto-3); text-align: center; }
+.rodape-comum p { margin: 0; }
+
+/* ícones de contato (LinkedIn, GitHub; e-mail só no LinkedIn, pedido dela 16/12), montados pelo js/comum.js em toda .redes */
+.redes { display: flex; gap: 18px; }
+.redes a { display: grid; place-items: center; width: 24px; height: 24px; color: var(--texto-2); transition: color .15s; }
+.redes a:hover { color: var(--texto); }
+.redes svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ===== aparecer ao rolar (discreto) ===== */
+.reveal { opacity: 0; transition: opacity .6s; }
+.reveal.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; }
+}
+
+/* ===== zoom de imagem (js/comum.js: <img data-zoom>, opcional data-zoom-grupo) ===== */
+img[data-zoom] { cursor: zoom-in; }
+body.zoom-aberto { overflow: hidden; }
+.zoom-tela { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px 84px;
+  background: rgba(10, 10, 10, .97); cursor: zoom-out; animation: zoom-entra .2s ease-out; }
+.zoom-figura { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; cursor: default; }
+.zoom-img { display: block; max-width: 100%; max-height: calc(100vh - 100px); width: auto; height: auto; object-fit: contain; }
+.zoom-legenda { color: var(--texto-2); font-size: .85rem; text-align: center; max-width: 70ch; }
+.zoom-legenda:empty { display: none; }
+.zoom-fechar, .zoom-seta { position: absolute; color: var(--texto-2); cursor: pointer; transition: color .15s; }
+.zoom-fechar { top: 16px; right: 20px; width: 40px; height: 40px; font-size: 26px; font-weight: 200; }
+.zoom-seta { top: 50%; transform: translateY(-50%); width: 48px; height: 64px; font-size: 36px; font-weight: 200; line-height: 1; }
+.zoom-seta.anterior { left: 20px; } .zoom-seta.proxima { right: 20px; }
+.zoom-fechar:hover, .zoom-seta:hover { color: var(--texto); }
+@media (max-width: 640px) {
+  .zoom-tela { padding: 16px 12px 84px; }
+  .zoom-seta { top: auto; bottom: 16px; transform: none; width: 56px; height: 48px; }
+  .zoom-seta.anterior { left: calc(50% - 64px); } .zoom-seta.proxima { right: calc(50% - 64px); }
+}
+@keyframes zoom-entra { from { opacity: 0; } }

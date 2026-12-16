@@ -1,0 +1,23 @@
+/* artigo-folha.css · ajustes de TELA dentro do artigo (Shadow DOM), comuns a todos os estudos.
+   Entra depois do estilo.css do estudo (convertido pela ferramentas/atualizar_estudos.py). */
+section { scroll-margin-top: 84px; }
+section + section { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--fio, rgba(0, 0, 0, 0.15)); }
+section::after { content: ""; display: block; clear: both; }
+img { max-width: 100%; height: auto; }
+figure svg { overflow: visible; }            /* rótulos na borda (ex.: "responde") */
+/* mas o SVG que tem foto/mapa dentro (<image>) corta na moldura, como no PDF: a imagem costuma ser maior
+   que o viewBox e, solta, subia por cima do texto (Firefox) */
+figure svg:has(image) { overflow: hidden; }
+pre { overflow-x: auto; }
+table { display: block; overflow-x: auto; }
+.sumario a[data-capitulo] { display: contents; color: inherit; text-decoration: none; cursor: pointer; }
+
+@media (max-width: 640px) {
+  p, li { text-align: left; }
+  /* figura com largura escrita no HTML (style="width:40%") ocupa a coluna toda */
+  figure[style] { width: auto !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+  /* pranchas em tamanho legível: deslizam de lado em vez de encolher */
+  figure.prancha { overflow-x: auto; }
+  figure.prancha > svg { min-width: 540px; }
+  figure.prancha figcaption { position: sticky; left: 0; max-width: calc(100vw - 60px); }
+}

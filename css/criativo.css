@@ -1,0 +1,51 @@
+/* criativo.css · página Criativo. Cores, letras, menu, filtros e a grade de imagens (.grade-obras) em comum.css.
+   A arte dela é que dá a cor: aqui só o lugar das seções e a caixa que abre a arte. */
+body.travado { overflow: hidden; }
+
+main { max-width: var(--larg); margin: 0 auto; padding: 0 24px; }
+main section { padding-top: 72px; }
+main section + section { padding-top: 112px; }
+
+/* projetos pessoais: o nome na legenda também abre as fotos do projeto (js/criativo.js, data-mundo) */
+.projeto-titulo { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.projeto-titulo:hover, .projeto-titulo:focus-visible { color: var(--texto); }
+.links-legenda { margin-top: 8px; }
+
+/* galeria: título à esquerda, filtros à direita */
+.galeria-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px; }
+.galeria-topo .titulo-secao { margin: 0; }
+.obra[hidden] { display: none; }
+.ver-mais { display: flex; justify-content: center; margin-top: 48px; }
+.ver-mais .botao[hidden] { display: none; }
+
+/* ===== caixa que abre a arte (lightbox) ===== */
+.caixa { position: fixed; inset: 0; z-index: 100; background: rgba(10, 10, 10, .97);
+  display: grid; grid-template-columns: 56px 1fr 300px 56px; align-items: center; gap: 28px; padding: 30px; }
+.caixa[hidden] { display: none; }
+.caixa-fig { margin: 0; height: calc(100vh - 60px); min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.caixa-fig img { width: auto; height: auto; max-height: 100%; max-width: 100%; object-fit: contain; }
+.caixa-info { position: relative; padding: 0 0 48px; }
+.caixa-info h3 { font-size: 1.3rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; margin: 8px 0 14px; }
+.caixa-info p { color: var(--texto-2); }
+.caixa-cat { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); }
+.caixa-tags { padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.caixa-tags li { list-style: none; font-size: 12px; color: var(--texto-3); }
+.caixa-data { display: block; margin-top: 10px; font-size: 12px; color: var(--texto-3); }
+.coracao { position: absolute; left: 0; bottom: 0; display: flex; gap: 6px; align-items: center; font-size: 18px; color: var(--texto-3); transition: color .15s; }
+.coracao span { font-size: 12px; letter-spacing: .1em; }
+.coracao:hover, .coracao.on { color: #e48aa8; }
+.caixa-seta, .caixa-fechar { color: var(--texto-2); font-size: 28px; font-weight: 200; transition: color .15s; }
+.caixa-seta { width: 48px; height: 48px; }
+.caixa-seta:hover, .caixa-fechar:hover { color: var(--texto); }
+.caixa-seta.ant { grid-column: 1; } .caixa-seta.prox { grid-column: 4; grid-row: 1; }
+.caixa-fechar { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; z-index: 2; }
+/* caixa aberta com uma foto só: sem setas */
+.caixa.uma-so .caixa-seta { visibility: hidden; }
+
+@media (max-width: 900px) {
+  .caixa { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; overflow-y: auto; padding: 70px 18px 20px; gap: 18px; }
+  .caixa-fig { grid-column: 1 / 3; height: 55vh; }
+  .caixa-info { grid-column: 1 / 3; grid-row: 2; }
+  .caixa-seta.ant { grid-row: 3; grid-column: 1; justify-self: start; } .caixa-seta.prox { grid-row: 3; grid-column: 2; justify-self: end; }
+}
+@media (max-width: 640px) { main section { padding-top: 48px; } main section + section { padding-top: 80px; } }
